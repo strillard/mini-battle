@@ -4,6 +4,8 @@ class_name UnitBase
 
 signal unit_died
 
+enum State {IDLE, ATTACKING, RUNNING}
+
 @export var cost : int = 100
 @export var max_health : float = 100.0
 @export var speed : float = 50.0
@@ -17,16 +19,17 @@ signal unit_died
 @onready var animation_player : AnimationPlayer = $AnimationPlayer
 
 @onready var health : float = max_health
-var target_pos : Vector2 = Vector2(0, 0)
-var is_attacking : bool = false
+
+var state : State = State.IDLE
+var target_unit : UnitBase = null
 
 func _ready() -> void:
 	health_bar.value = 100.0
 
 func _physics_process(delta: float) -> void:
-	var target_unit : UnitBase = get_closest_unit()
+	target_unit = get_closest_unit()
 	if target_unit:
-		target_pos = target_unit.global_position
+		var target_pos : Vector2 = target_unit.global_position
 		var direction : Vector2 = (target_pos - global_position).normalized()
 		var dx : float = target_unit.global_position.x - global_position.x
 
@@ -37,20 +40,23 @@ func _physics_process(delta: float) -> void:
 			attack_hitbox_area.scale.x = -1.0
 			sprite.flip_h = true
 			
-		if not is_attacking:
+		if state != State.ATTACKING:
+			state = State.RUNNING
 			velocity = direction * speed
 			move_and_slide()
 	else:
-		is_attacking = false
+		state = State.IDLE
 	
-	if velocity.length_squared() >= 0.1 and not is_attacking:
+	if velocity.length_squared() >= 0.1 and state == State.RUNNING:
 		sprite.play("run")
+		state = State.RUNNING
 		return
-	if is_attacking:
+	if state == State.ATTACKING:
 		sprite.play("attack")
 		return
 	else:
 		sprite.play("idle")
+		state = State.IDLE
 		return
 		
 
@@ -69,7 +75,7 @@ func handle_death() -> void:
 	queue_free()
 
 func attack() -> void:
-	is_attacking = true
+	state = State.ATTACKING
 
 # detection d'un ennemi dans la zone d'attaque
 func _on_area_2d_body_entered(body: Node2D) -> void:
@@ -107,7 +113,13 @@ func _on_attack_hitbox_body_entered(body: Node2D) -> void:
 
 
 func _on_animated_sprite_2d_frame_changed() -> void:
-	if is_attacking and sprite.frame == 3:
+	if state == State.ATTACKING and sprite.frame == 2:
 		attack_hitbox.disabled = false
 	else:
 		attack_hitbox.disabled = true
+
+
+func _on_area_2d_body_exited(body: Node2D) -> void:
+	if body == target_unit:
+		target_unit = null
+	state = State.IDLE

@@ -10,3 +10,6 @@ max_health = 200.0
 
 [node name="Knight2" parent="." unique_id=1872344697 instance=ExtResource("1_jjgbg")]
 position = Vector2(214, 196)
+
+[node name="Knight3" parent="." unique_id=927476893 instance=ExtResource("1_jjgbg")]
+position = Vector2(394, 342)
