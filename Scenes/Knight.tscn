@@ -3,7 +3,14 @@
 [ext_resource type="Script" uid="uid://ckuvo1lwi1vb" path="res://Scripts/unit_base.gd" id="1_gb5m4"]
 [ext_resource type="Texture2D" uid="uid://cp0bd0cm8ulnp" path="res://Assets/Units/Blue Units/Warrior/Warrior_Attack1.png" id="2_6v7od"]
 [ext_resource type="Texture2D" uid="uid://q4aedcljr346" path="res://Assets/Units/Blue Units/Warrior/Warrior_Run.png" id="2_sv1xq"]
+[ext_resource type="Shader" uid="uid://b1vjnem612fbt" path="res://Scenes/damage_flash.gdshader" id="2_u1her"]
 [ext_resource type="Texture2D" uid="uid://dxef7snaxovnw" path="res://Assets/Units/Blue Units/Warrior/Warrior_Idle.png" id="2_x8ec4"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6v7od"]
+resource_local_to_scene = true
+shader = ExtResource("2_u1her")
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+shader_parameter/flash_value = 0.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2xd85"]
 atlas = ExtResource("2_6v7od")
@@ -165,10 +172,48 @@ bg_color = Color(1, 0, 0, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s1vwj"]
 bg_color = Color(0, 1, 0, 1)
 
+[sub_resource type="Animation" id="Animation_j3c4r"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:material:shader_parameter/flash_value")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_u1her"]
+resource_name = "damage_flash"
+length = 0.19999999999999998
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:material:shader_parameter/flash_value")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.10000001, 0.20000002),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 1.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_j3c4r"]
+_data = {
+&"RESET": SubResource("Animation_j3c4r"),
+&"damage_flash": SubResource("Animation_u1her")
+}
+
 [node name="Knight" type="CharacterBody2D" unique_id=2142947544 groups=["Unit"]]
 script = ExtResource("1_gb5m4")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=401511527]
+material = SubResource("ShaderMaterial_6v7od")
 sprite_frames = SubResource("SpriteFrames_fa31k")
 animation = &"attack"
 autoplay = "idle"
@@ -201,6 +246,9 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_s1vwj")
 max_value = 1.0
 value = 0.5
 show_percentage = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1325271463]
+libraries/ = SubResource("AnimationLibrary_j3c4r")
 
 [connection signal="frame_changed" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_frame_changed"]
 [connection signal="body_entered" from="AttackHitboxArea" to="." method="_on_attack_hitbox_body_entered"]

@@ -14,6 +14,7 @@ signal unit_died
 @onready var attack_hitbox : CollisionShape2D = $AttackHitboxArea/AttackHitbox
 @onready var attack_hitbox_area : Area2D = $AttackHitboxArea
 @onready var health_bar : ProgressBar = $HealthBar
+@onready var animation_player : AnimationPlayer = $AnimationPlayer
 
 var health : float = max_health
 var target_pos : Vector2 = Vector2(0, 0)
@@ -56,6 +57,8 @@ func take_damage(_damage : float) -> void:
 	health -= _damage
 	
 	health_bar.value = health * 100.0 / max_health / 100.0
+	
+	animation_player.play("damage_flash")
 	
 	if health <= 0:
 		handle_death()
