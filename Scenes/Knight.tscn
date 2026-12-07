@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://35hmkly7gtma"]
+
+[ext_resource type="Script" uid="uid://ckuvo1lwi1vb" path="res://Scripts/unit_base.gd" id="1_gb5m4"]
+[ext_resource type="Texture2D" uid="uid://q4aedcljr346" path="res://Assets/Units/Blue Units/Warrior/Warrior_Run.png" id="2_sv1xq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x8ec4"]
+atlas = ExtResource("2_sv1xq")
+region = Rect2(0, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6v7od"]
+atlas = ExtResource("2_sv1xq")
+region = Rect2(192, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u1her"]
+atlas = ExtResource("2_sv1xq")
+region = Rect2(384, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j3c4r"]
+atlas = ExtResource("2_sv1xq")
+region = Rect2(576, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f4tcm"]
+atlas = ExtResource("2_sv1xq")
+region = Rect2(768, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_omj3b"]
+atlas = ExtResource("2_sv1xq")
+region = Rect2(960, 0, 192, 192)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fa31k"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x8ec4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6v7od")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u1her")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j3c4r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f4tcm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_omj3b")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_fa31k"]
+radius = 53.0
+height = 106.0
+
+[node name="Knight" type="CharacterBody2D" unique_id=2142947544]
+script = ExtResource("1_gb5m4")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=401511527]
+sprite_frames = SubResource("SpriteFrames_fa31k")
+frame = 5
+frame_progress = 0.10775738
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=706929123]
+shape = SubResource("CapsuleShape2D_fa31k")
