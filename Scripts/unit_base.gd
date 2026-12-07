@@ -16,7 +16,7 @@ signal unit_died
 @onready var health_bar : ProgressBar = $HealthBar
 @onready var animation_player : AnimationPlayer = $AnimationPlayer
 
-var health : float = max_health
+@onready var health : float = max_health
 var target_pos : Vector2 = Vector2(0, 0)
 var is_attacking : bool = false
 
@@ -37,8 +37,9 @@ func _physics_process(delta: float) -> void:
 			attack_hitbox_area.scale.x = -1.0
 			sprite.flip_h = true
 			
-		velocity = direction * speed
-		move_and_slide()
+		if not is_attacking:
+			velocity = direction * speed
+			move_and_slide()
 	else:
 		is_attacking = false
 	

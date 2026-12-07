@@ -164,7 +164,7 @@ height = 106.0
 size = Vector2(39, 75)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_fa31k"]
-radius = 72.0
+radius = 56.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fa31k"]
 bg_color = Color(1, 0, 0, 1)
