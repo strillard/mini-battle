@@ -1,18 +1,89 @@
-extends Node
+extends CharacterBody2D
 
 class_name Player
 
+signal gold_changed(gold : int)
+
+@export var knight_unit : PackedScene
 @export var gold : int = 1000
+
+@export var max_zoom: Vector2 = Vector2(7.0, 7.0)
+@export var min_zoom: Vector2 = Vector2(1.0, 1.0)
+@export var scroll_sensitivity: Vector2 = Vector2(0.2, 0.2)
+@export var zoom_speed: float = 0.1
+
+@export var movement_speed : float = 100
+@export var acceleration_speed : float = 0.4
+@export var stop_speed : float = 0.3
+
+@export var grid_size : int = 128
+
+@onready var mouse_indicator : Sprite2D = $MouseIndicator
+@onready var camera : Camera2D = $Camera
+
+var camera_tween: Tween = null
+var default_zoom_level: Vector2 = Vector2(1.0, 1.0)
+var move_input : Vector2 = Vector2(0.0, 0.0)
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
 
+func _physics_process(delta: float) -> void:
+	move_input = Input.get_vector("move_left", "move_right", "move_up", "move_down")
+
+	# smooth movement
+	if move_input.length() > 0:
+		velocity = velocity.lerp(move_input * movement_speed, acceleration_speed)
+	else:
+		velocity = velocity.lerp(Vector2.ZERO, stop_speed)
+
+	move_and_slide()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
+	if mouse_indicator:
+		mouse_indicator.global_position = mouse_indicator.global_position.lerp(get_mouse_snapped_position(), delta * 25.0)
+	
+	if Input.is_action_just_pressed("Zoom"):
+		if (camera.zoom < max_zoom):
+			camera_tween = camera.create_tween()
+			camera_tween.tween_property(
+				camera,
+				"zoom",
+				camera.zoom * (default_zoom_level + scroll_sensitivity),
+				zoom_speed,
+			) # smooth zoom transitions
+			camera_tween.set_trans(Tween.TRANS_CUBIC)
 
-func buy_unit() -> void:
+	if Input.is_action_just_pressed("Unzoom"):
+		if (camera.zoom > min_zoom):
+			camera_tween = camera.create_tween()
+			camera_tween.tween_property(
+				camera,
+				"zoom",
+				camera.zoom * (default_zoom_level - scroll_sensitivity),
+				zoom_speed,
+			) # smooth zoom transitions
+			camera_tween.set_trans(Tween.TRANS_CUBIC)
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("Select"):
+		var knight : UnitBase = knight_unit.instantiate()
+		if not can_buy_unit(knight):
+			return
+		knight.global_position = camera.get_global_mouse_position()
+		get_parent().add_child(knight)
+		buy_unit(knight)
+
+func get_mouse_snapped_position() -> Vector2:
+	var mouse_position: Vector2 = camera.get_global_mouse_position()
+	return mouse_position.snapped(Vector2(grid_size, grid_size))
+
+func buy_unit(unit : UnitBase) -> void:
+	gold -= unit.cost
+	gold_changed.emit(gold)
 	pass
 	
+func can_buy_unit(unit : UnitBase):
+	return gold >= unit.cost

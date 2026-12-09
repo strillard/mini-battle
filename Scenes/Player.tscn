@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dor4uostv6bde"]
+
+[ext_resource type="Script" uid="uid://db8wo5ykjgwuy" path="res://Scripts/player.gd" id="1_rpqav"]
+[ext_resource type="Texture2D" uid="uid://g41o2grmkicy" path="res://Assets/UI Elements/UI Elements/Cursors/Cursor_04.png" id="2_kyqiw"]
+
+[node name="Player" type="CharacterBody2D" unique_id=595510166 groups=["Player"]]
+script = ExtResource("1_rpqav")
+max_zoom = Vector2(5, 5)
+min_zoom = Vector2(0.2, 0.2)
+movement_speed = 800.0
+
+[node name="MouseIndicator" type="Sprite2D" parent="." unique_id=1703577045]
+texture = ExtResource("2_kyqiw")
+
+[node name="Camera" type="Camera2D" parent="." unique_id=1211420656]
