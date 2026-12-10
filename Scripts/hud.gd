@@ -3,12 +3,30 @@ extends CanvasLayer
 @onready var gold_value_label : Label = $GoldValueLabel
 
 var player : Player = null
+var sprite : AnimatedSprite2D # preview sur la map
 
 func _ready() -> void:
 	player = get_tree().get_first_node_in_group("Player")
 	player.gold_changed.connect(update_gold)
 	
+	for child in get_tree().get_nodes_in_group("UnitButton"):
+		if child is UnitButton:
+			child.unit_selected.connect(update_selected_unit)
+	
 	update_gold(player.gold)
+	
+func _process(delta: float) -> void:
+	if sprite:
+		sprite.global_position = player.get_mouse_snapped_position()
 
 func update_gold(gold : int):
 	gold_value_label.text = str(gold)
+
+func update_selected_unit(unit : PackedScene, sprite_frames : SpriteFrames):
+	player.selected_unit_scene = unit
+	if sprite:
+		sprite.queue_free()
+	sprite = AnimatedSprite2D.new()
+	sprite.sprite_frames = sprite_frames
+	get_parent().add_child(sprite)
+	

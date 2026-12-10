@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bnkjtvhchdt6i"]
+
+[ext_resource type="Texture2D" uid="uid://di38ccqlop0q6" path="res://Assets/Units/Blue Units/Archer/Arrow.png" id="1_5mg4u"]
+[ext_resource type="Script" uid="uid://cx8tdx1s2qu3i" path="res://Scripts/arrow.gd" id="1_7v023"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_7v023"]
+radius = 8.0
+height = 46.0
+
+[node name="Arrow" type="Area2D" unique_id=1706203060]
+script = ExtResource("1_7v023")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1927941351]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_7v023")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=907792406]
+texture_filter = 1
+texture = ExtResource("1_5mg4u")
+
+[node name="DestroyTimer" type="Timer" parent="." unique_id=465855073]
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="DestroyTimer" to="." method="_on_destroy_timer_timeout"]

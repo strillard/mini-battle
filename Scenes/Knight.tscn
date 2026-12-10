@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://35hmkly7gtma"]
 
-[ext_resource type="Script" uid="uid://ckuvo1lwi1vb" path="res://Scripts/unit_base.gd" id="1_gb5m4"]
+[ext_resource type="Script" uid="uid://co8usjqmd8qe7" path="res://Scripts/archer.gd" id="1_u1her"]
 [ext_resource type="Texture2D" uid="uid://cp0bd0cm8ulnp" path="res://Assets/Units/Blue Units/Warrior/Warrior_Attack1.png" id="2_6v7od"]
 [ext_resource type="Texture2D" uid="uid://q4aedcljr346" path="res://Assets/Units/Blue Units/Warrior/Warrior_Run.png" id="2_sv1xq"]
-[ext_resource type="Shader" uid="uid://b1vjnem612fbt" path="res://Scenes/damage_flash.gdshader" id="2_u1her"]
+[ext_resource type="Shader" uid="uid://b1vjnem612fbt" path="res://damage_flash.gdshader" id="2_u1her"]
 [ext_resource type="Texture2D" uid="uid://dxef7snaxovnw" path="res://Assets/Units/Blue Units/Warrior/Warrior_Idle.png" id="2_x8ec4"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_6v7od"]
@@ -130,7 +130,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"idle",
-"speed": 5.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -161,7 +161,7 @@ radius = 53.0
 height = 106.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fa31k"]
-size = Vector2(39, 75)
+size = Vector2(56.5, 75)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_fa31k"]
 radius = 54.00926
@@ -210,14 +210,14 @@ _data = {
 }
 
 [node name="Knight" type="CharacterBody2D" unique_id=2142947544 groups=["Unit"]]
-script = ExtResource("1_gb5m4")
+script = ExtResource("1_u1her")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=401511527]
+self_modulate = Color(1, 1, 1, 0.15686275)
 material = SubResource("ShaderMaterial_6v7od")
 sprite_frames = SubResource("SpriteFrames_fa31k")
 animation = &"attack"
 autoplay = "idle"
-frame_progress = 0.058022957
 
 [node name="SelfHitbox" type="CollisionShape2D" parent="." unique_id=706929123]
 shape = SubResource("CapsuleShape2D_fa31k")
@@ -225,8 +225,8 @@ shape = SubResource("CapsuleShape2D_fa31k")
 [node name="AttackHitboxArea" type="Area2D" parent="." unique_id=1760431771]
 
 [node name="AttackHitbox" type="CollisionShape2D" parent="AttackHitboxArea" unique_id=83151131]
-position = Vector2(48, 0)
-scale = Vector2(-1, -1)
+position = Vector2(56.75, 0)
+rotation = 3.1415927
 shape = SubResource("RectangleShape2D_fa31k")
 disabled = true
 

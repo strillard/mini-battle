@@ -24,8 +24,8 @@ signal gold_changed(gold : int)
 var camera_tween: Tween = null
 var default_zoom_level: Vector2 = Vector2(1.0, 1.0)
 var move_input : Vector2 = Vector2(0.0, 0.0)
+var selected_unit_scene : PackedScene = null
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
 
@@ -68,13 +68,15 @@ func _process(delta: float) -> void:
 			camera_tween.set_trans(Tween.TRANS_CUBIC)
 
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("Select"):
-		var knight : UnitBase = knight_unit.instantiate()
-		if not can_buy_unit(knight):
+	if event.is_action_pressed("Select") and not get_viewport().gui_get_hovered_control() != null:
+		if not selected_unit_scene:
 			return
-		knight.global_position = camera.get_global_mouse_position()
-		get_parent().add_child(knight)
-		buy_unit(knight)
+		var unit : UnitBase = selected_unit_scene.instantiate()
+		if not can_buy_unit(unit):
+			return
+		unit.global_position = get_mouse_snapped_position()
+		get_parent().add_child(unit)
+		buy_unit(unit)
 
 func get_mouse_snapped_position() -> Vector2:
 	var mouse_position: Vector2 = camera.get_global_mouse_position()

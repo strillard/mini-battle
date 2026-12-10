@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://dor4uostv6bde" path="res://Scenes/Player.tscn" id="2_bo1nx"]
 [ext_resource type="PackedScene" uid="uid://cl6f8j6i0j2yw" path="res://Scenes/HUD.tscn" id="3_8gbba"]
 [ext_resource type="Script" uid="uid://b3agyuekupb0a" path="res://Scripts/hud.gd" id="4_jjvhh"]
+[ext_resource type="PackedScene" uid="uid://quj1cw7u7yry" path="res://Scenes/Archer.tscn" id="5_kry3j"]
 
 [node name="Node2D" type="Node2D" unique_id=1034307563]
 
@@ -11,14 +12,11 @@
 position = Vector2(509, 193)
 max_health = 200.0
 
-[node name="Knight2" parent="." unique_id=1872344697 instance=ExtResource("1_jjgbg")]
-position = Vector2(214, 196)
-
-[node name="Knight3" parent="." unique_id=927476893 instance=ExtResource("1_jjgbg")]
-position = Vector2(394, 342)
-
 [node name="Player" parent="." unique_id=595510166 instance=ExtResource("2_bo1nx")]
 knight_unit = ExtResource("1_jjgbg")
 
 [node name="Hud" parent="." unique_id=933655188 instance=ExtResource("3_8gbba")]
 script = ExtResource("4_jjvhh")
+
+[node name="Archer" parent="." unique_id=1070691262 instance=ExtResource("5_kry3j")]
+position = Vector2(891, 400)

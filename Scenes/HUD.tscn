@@ -1,5 +1,125 @@
 [gd_scene format=3 uid="uid://cl6f8j6i0j2yw"]
 
+[ext_resource type="Script" uid="uid://d1den0wcxa6j0" path="res://Scripts/unit_button.gd" id="1_sd512"]
+[ext_resource type="PackedScene" uid="uid://35hmkly7gtma" path="res://Scenes/Knight.tscn" id="2_jo1ms"]
+[ext_resource type="PackedScene" uid="uid://quj1cw7u7yry" path="res://Scenes/Archer.tscn" id="2_s3jbq"]
+[ext_resource type="Texture2D" uid="uid://co7wxd6p6tcax" path="res://Assets/Units/Blue Units/Archer/Archer_Idle.png" id="3_c3eba"]
+[ext_resource type="Texture2D" uid="uid://dxef7snaxovnw" path="res://Assets/Units/Blue Units/Warrior/Warrior_Idle.png" id="3_psnte"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c3eba"]
+atlas = ExtResource("3_psnte")
+region = Rect2(0, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hhtw7"]
+atlas = ExtResource("3_psnte")
+region = Rect2(192, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w5mne"]
+atlas = ExtResource("3_psnte")
+region = Rect2(384, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xuldq"]
+atlas = ExtResource("3_psnte")
+region = Rect2(576, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g6jqq"]
+atlas = ExtResource("3_psnte")
+region = Rect2(768, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5ouvn"]
+atlas = ExtResource("3_psnte")
+region = Rect2(960, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w0blg"]
+atlas = ExtResource("3_psnte")
+region = Rect2(1152, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lqayy"]
+atlas = ExtResource("3_psnte")
+region = Rect2(1344, 0, 192, 192)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wm3jr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c3eba")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hhtw7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w5mne")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xuldq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g6jqq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5ouvn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w0blg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lqayy")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g8s2e"]
+atlas = ExtResource("3_c3eba")
+region = Rect2(0, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t385i"]
+atlas = ExtResource("3_c3eba")
+region = Rect2(192, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nfm57"]
+atlas = ExtResource("3_c3eba")
+region = Rect2(384, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b5b84"]
+atlas = ExtResource("3_c3eba")
+region = Rect2(576, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fbb48"]
+atlas = ExtResource("3_c3eba")
+region = Rect2(768, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o2vyp"]
+atlas = ExtResource("3_c3eba")
+region = Rect2(960, 0, 192, 192)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_lrioy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g8s2e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t385i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nfm57")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b5b84")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fbb48")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o2vyp")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
 [node name="Hud" type="CanvasLayer" unique_id=933655188]
 
 [node name="GoldValueLabel" type="Label" parent="." unique_id=879878228]
@@ -8,3 +128,36 @@ offset_top = 10.0
 offset_right = 51.0
 offset_bottom = 33.0
 text = "100"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1892197242]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -202.80249
+offset_top = -72.0
+offset_right = 202.80249
+offset_bottom = -32.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 1
+
+[node name="UnitButton2" type="Button" parent="HBoxContainer" unique_id=1742437774 groups=["UnitButton"]]
+layout_mode = 2
+text = "Knight"
+script = ExtResource("1_sd512")
+unit_scene = ExtResource("2_jo1ms")
+sprite = SubResource("SpriteFrames_wm3jr")
+metadata/_custom_type_script = "uid://d1den0wcxa6j0"
+
+[node name="UnitButton" type="Button" parent="HBoxContainer" unique_id=1034181609 groups=["UnitButton"]]
+layout_mode = 2
+text = "Archer"
+script = ExtResource("1_sd512")
+unit_scene = ExtResource("2_s3jbq")
+sprite = SubResource("SpriteFrames_lrioy")
+metadata/_custom_type_script = "uid://d1den0wcxa6j0"
+
+[connection signal="pressed" from="HBoxContainer/UnitButton2" to="HBoxContainer/UnitButton2" method="_on_pressed"]
+[connection signal="pressed" from="HBoxContainer/UnitButton" to="HBoxContainer/UnitButton" method="_on_pressed"]
