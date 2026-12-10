@@ -11,10 +11,12 @@ enum State {IDLE, ATTACKING, RUNNING}
 @export var speed : float = 50.0
 @export var damage : float = 10.0
 @export var attack_cooldown : float = 1.0
+@export var spawn_frames : SpriteFrames
 
 @onready var sprite : AnimatedSprite2D = $AnimatedSprite2D
-@onready var attack_hitbox : CollisionShape2D = $AttackHitboxArea/AttackHitbox
+@onready var attack_hitboxes : Array[CollisionShape2D] = [$AttackHitboxArea/AttackHitbox, $AttackHitboxArea/AttackHitbox2, $AttackHitboxArea/AttackHitbox3]
 @onready var attack_hitbox_area : Area2D = $AttackHitboxArea
+@onready var attack_detection_area : Area2D = $AttackDetectionArea
 @onready var health_bar : ProgressBar = $HealthBar
 @onready var animation_player : AnimationPlayer = $AnimationPlayer
 
@@ -25,9 +27,17 @@ var target_unit : UnitBase = null
 
 func _ready() -> void:
 	health_bar.value = 100.0
+	
+	spawn_fx()
+	
 
 func _physics_process(delta: float) -> void:
-	target_unit = get_closest_unit()
+	if not target_unit:
+		target_unit = get_closest_unit()
+		
+		if attack_detection_area.get_overlapping_bodies().has(target_unit):
+			attack()
+		
 	if target_unit:
 		var target_pos : Vector2 = target_unit.global_position
 		var direction : Vector2 = (target_pos - global_position).normalized()
@@ -65,6 +75,7 @@ func take_damage(_damage : float) -> void:
 	
 	health_bar.value = health * 100.0 / max_health / 100.0
 	
+	animation_player.stop(false)
 	animation_player.play("damage_flash")
 	
 	if health <= 0:
@@ -72,6 +83,7 @@ func take_damage(_damage : float) -> void:
 	
 func handle_death() -> void:
 	unit_died.emit()
+	death_fx()
 	queue_free()
 
 func attack() -> void:
@@ -114,12 +126,38 @@ func _on_attack_hitbox_body_entered(body: Node2D) -> void:
 
 func _on_animated_sprite_2d_frame_changed() -> void:
 	if state == State.ATTACKING and sprite.frame == 2:
-		attack_hitbox.disabled = false
+		for hitbox in attack_hitboxes:
+			hitbox.disabled = false
 	else:
-		attack_hitbox.disabled = true
+		for hitbox in attack_hitboxes:
+			hitbox.disabled = true
 
 
 func _on_area_2d_body_exited(body: Node2D) -> void:
 	if body == target_unit:
 		target_unit = null
 	state = State.IDLE
+	
+func spawn_fx() -> void:
+	var spawn_sprite_fx : AnimatedSprite2D = AnimatedSprite2D.new()
+	spawn_sprite_fx.scale = Vector2(2.0, 2.0)
+	spawn_sprite_fx.sprite_frames = spawn_frames
+	spawn_sprite_fx.global_position = global_position
+	get_tree().current_scene.add_child(spawn_sprite_fx)
+	spawn_sprite_fx.play("spawn")
+	spawn_sprite_fx.animation_finished.connect(spawn_sprite_fx.queue_free)
+	
+func death_fx() -> void:
+	var death_sprite_fx : AnimatedSprite2D = AnimatedSprite2D.new()
+	death_sprite_fx.scale = Vector2(1.0, 1.0)
+	death_sprite_fx.sprite_frames = spawn_frames
+	death_sprite_fx.global_position = global_position
+	get_tree().current_scene.add_child(death_sprite_fx)
+	death_sprite_fx.play("death")
+	death_sprite_fx.animation_finished.connect(death_sprite_fx.queue_free)
+	
+func _on_spawn_particules_finished() -> void:
+	#if spawn_particules:
+		#fx_sprite.queue_free()
+	pass
+	
