@@ -167,7 +167,7 @@ arrow_scene = ExtResource("2_wm3jr")
 material = SubResource("ShaderMaterial_wm3jr")
 sprite_frames = SubResource("SpriteFrames_dgxo0")
 
-[node name="AttackDetectionHitbox" parent="Area2D" parent_id_path=PackedInt32Array(76347739) index="0" unique_id=2071316252]
+[node name="AttackDetectionHitbox" parent="AttackDetectionArea" parent_id_path=PackedInt32Array(76347739) index="0" unique_id=2071316252]
 shape = SubResource("CircleShape2D_a8c4o")
 
 [connection signal="frame_changed" from="AnimatedSprite2D" to="." method="_on_archer_sprite_frame_changed"]

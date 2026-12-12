@@ -12,6 +12,7 @@ enum State {IDLE, ATTACKING, RUNNING}
 @export var damage : float = 10.0
 @export var attack_cooldown : float = 1.0
 @export var spawn_frames : SpriteFrames
+@export var enabled = true
 
 @onready var sprite : AnimatedSprite2D = $AnimatedSprite2D
 @onready var attack_hitboxes : Array[CollisionShape2D] = [$AttackHitboxArea/AttackHitbox, $AttackHitboxArea/AttackHitbox2, $AttackHitboxArea/AttackHitbox3]
@@ -38,7 +39,7 @@ func _physics_process(delta: float) -> void:
 		if attack_detection_area.get_overlapping_bodies().has(target_unit):
 			attack()
 		
-	if target_unit:
+	if target_unit and enabled:
 		var target_pos : Vector2 = target_unit.global_position
 		var direction : Vector2 = (target_pos - global_position).normalized()
 		var dx : float = target_unit.global_position.x - global_position.x
@@ -73,7 +74,10 @@ func _physics_process(delta: float) -> void:
 func take_damage(_damage : float) -> void:
 	health -= _damage
 	
-	health_bar.value = health * 100.0 / max_health / 100.0
+	var new_health : float = health * 100.0 / max_health / 100.0
+	
+	var tween = create_tween()
+	tween.tween_property($HealthBar, "value", new_health, 0.15).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	
 	animation_player.stop(false)
 	animation_player.play("damage_flash")
@@ -155,9 +159,3 @@ func death_fx() -> void:
 	get_tree().current_scene.add_child(death_sprite_fx)
 	death_sprite_fx.play("death")
 	death_sprite_fx.animation_finished.connect(death_sprite_fx.queue_free)
-	
-func _on_spawn_particules_finished() -> void:
-	#if spawn_particules:
-		#fx_sprite.queue_free()
-	pass
-	
