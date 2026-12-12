@@ -12,6 +12,7 @@ enum State {IDLE, ATTACKING, RUNNING}
 @export var damage : float = 10.0
 @export var attack_cooldown : float = 1.0
 @export var spawn_frames : SpriteFrames
+@export var data : TeamData 
 @export var enabled = true
 
 @onready var sprite : AnimatedSprite2D = $AnimatedSprite2D
@@ -25,12 +26,13 @@ enum State {IDLE, ATTACKING, RUNNING}
 
 var state : State = State.IDLE
 var target_unit : UnitBase = null
+var team : Team.Id = Team.Id.BLUE
 
 func _ready() -> void:
 	health_bar.value = 100.0
 	
+	apply_team()
 	spawn_fx()
-	
 
 func _physics_process(delta: float) -> void:
 	if not target_unit:
@@ -70,6 +72,8 @@ func _physics_process(delta: float) -> void:
 		state = State.IDLE
 		return
 		
+func apply_team() -> void:
+	sprite.sprite_frames = data.skins[team]
 
 func take_damage(_damage : float) -> void:
 	health -= _damage
@@ -106,7 +110,7 @@ func get_closest_unit() -> UnitBase:
 		return null
 	var units2 : Array[Node]
 	for unit in units:
-		if unit != self:
+		if unit != self or unit.team == team:
 			units2.append(unit)
 	
 	if units2.is_empty():
@@ -117,10 +121,11 @@ func get_closest_unit() -> UnitBase:
 	var closest_unit_dist : float = closest_unit.global_position.distance_to(global_position)
 	for unit in units:
 		if unit.global_position.distance_to(global_position) < closest_unit_dist:
-			closest_unit = unit
-			closest_unit_dist = closest_unit.global_position.distance_to(global_position)
-		
-	return closest_unit
+			if closest_unit.team != unit.team:
+				closest_unit = unit
+				closest_unit_dist = closest_unit.global_position.distance_to(global_position)
+				
+	return closest_unit if closest_unit.team != team else null
 
 # detection ennemi dans la hitbox d'attaque 
 func _on_attack_hitbox_body_entered(body: Node2D) -> void:

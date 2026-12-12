@@ -1,5 +1,7 @@
 extends CanvasLayer
 
+class_name HUD
+
 @onready var gold_value_label : Label = $GoldValueLabel
 
 var player : Player = null

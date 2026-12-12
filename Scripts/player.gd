@@ -25,9 +25,11 @@ var camera_tween: Tween = null
 var default_zoom_level: Vector2 = Vector2(1.0, 1.0)
 var move_input : Vector2 = Vector2(0.0, 0.0)
 var selected_unit_scene : PackedScene = null
+var hud : HUD = null
+var team : Team.Id = Team.Id.BLUE
 
 func _ready() -> void:
-	pass # Replace with function body.
+	hud = get_tree().get_first_node_in_group("HUD")
 
 func _physics_process(delta: float) -> void:
 	move_input = Input.get_vector("move_left", "move_right", "move_up", "move_down")
@@ -76,7 +78,12 @@ func _input(event: InputEvent) -> void:
 			return
 		unit.global_position = get_mouse_snapped_position()
 		get_parent().add_child(unit)
+		unit.team = team
+		unit.apply_team()
 		buy_unit(unit)
+	if event.is_action_pressed("Unselect") and hud.sprite:
+		hud.sprite.queue_free()
+		selected_unit_scene = null
 
 func get_mouse_snapped_position() -> Vector2:
 	var mouse_position: Vector2 = camera.get_global_mouse_position()

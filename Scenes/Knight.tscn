@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://q4aedcljr346" path="res://Assets/Units/Blue Units/Warrior/Warrior_Run.png" id="2_sv1xq"]
 [ext_resource type="Shader" uid="uid://b1vjnem612fbt" path="res://damage_flash.gdshader" id="2_u1her"]
 [ext_resource type="Texture2D" uid="uid://dxef7snaxovnw" path="res://Assets/Units/Blue Units/Warrior/Warrior_Idle.png" id="2_x8ec4"]
+[ext_resource type="Resource" uid="uid://bv4rn8hrbuasp" path="res://Resources/warrior.tres" id="4_omj3b"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_naed4"]
 atlas = ExtResource("2_f4tcm")
@@ -201,31 +202,32 @@ region = Rect2(1152, 0, 192, 192)
 atlas = ExtResource("2_x8ec4")
 region = Rect2(1344, 0, 192, 192)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_x8ec4"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_omj3b"]
 atlas = ExtResource("2_sv1xq")
 region = Rect2(0, 0, 192, 192)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_6v7od"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_afud5"]
 atlas = ExtResource("2_sv1xq")
 region = Rect2(192, 0, 192, 192)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_u1her"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_30a15"]
 atlas = ExtResource("2_sv1xq")
 region = Rect2(384, 0, 192, 192)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_j3c4r"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_it3mi"]
 atlas = ExtResource("2_sv1xq")
 region = Rect2(576, 0, 192, 192)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_f4tcm"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_ceppr"]
 atlas = ExtResource("2_sv1xq")
 region = Rect2(768, 0, 192, 192)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_omj3b"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_ubqua"]
 atlas = ExtResource("2_sv1xq")
 region = Rect2(960, 0, 192, 192)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_fa31k"]
+resource_local_to_scene = true
 animations = [{
 "frames": [{
 "duration": 1.0,
@@ -275,22 +277,22 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_x8ec4")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_6v7od")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_u1her")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_j3c4r")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_f4tcm")
-}, {
-"duration": 1.0,
 "texture": SubResource("AtlasTexture_omj3b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_afud5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_30a15")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_it3mi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ceppr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ubqua")
 }],
 "loop": 1,
 "name": &"run",
@@ -357,13 +359,15 @@ _data = {
 [node name="Knight" type="CharacterBody2D" unique_id=2142947544 groups=["Unit"]]
 script = ExtResource("1_u1her")
 spawn_frames = SubResource("SpriteFrames_u1her")
+data = ExtResource("4_omj3b")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=401511527]
 self_modulate = Color(1, 1, 1, 0.15686275)
 material = SubResource("ShaderMaterial_6v7od")
 sprite_frames = SubResource("SpriteFrames_fa31k")
-animation = &"attack"
+animation = &"run"
 autoplay = "idle"
+frame_progress = 0.6152938
 
 [node name="SelfHitbox" type="CollisionShape2D" parent="." unique_id=706929123]
 shape = SubResource("CapsuleShape2D_fa31k")
