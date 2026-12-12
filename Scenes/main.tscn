@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://cl6f8j6i0j2yw" path="res://Scenes/HUD.tscn" id="3_8gbba"]
 [ext_resource type="Script" uid="uid://b3agyuekupb0a" path="res://Scripts/hud.gd" id="4_jjvhh"]
 [ext_resource type="Texture2D" uid="uid://c4n8qgcabvljc" path="res://Assets/Terrain/Tileset/Tilemap_color2.png" id="5_kry3j"]
+[ext_resource type="Script" uid="uid://cdy4t43vemexo" path="res://Scripts/grid_manager.gd" id="6_21xkr"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_21xkr"]
 texture = ExtResource("5_kry3j")
@@ -81,3 +82,7 @@ knight_unit = ExtResource("1_jjgbg")
 
 [node name="Hud" parent="." unique_id=933655188 groups=["HUD"] instance=ExtResource("3_8gbba")]
 script = ExtResource("4_jjvhh")
+
+[node name="GridManager" type="Node" parent="." unique_id=881674179 groups=["GridManager"]]
+script = ExtResource("6_21xkr")
+metadata/_custom_type_script = "uid://cdy4t43vemexo"

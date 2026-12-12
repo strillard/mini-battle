@@ -30,5 +30,6 @@ func update_selected_unit(unit : PackedScene, sprite_frames : SpriteFrames):
 		sprite.queue_free()
 	sprite = AnimatedSprite2D.new()
 	sprite.sprite_frames = sprite_frames
+	sprite.play("idle")
 	get_parent().add_child(sprite)
 	

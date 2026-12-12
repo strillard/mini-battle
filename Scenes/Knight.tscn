@@ -367,7 +367,7 @@ material = SubResource("ShaderMaterial_6v7od")
 sprite_frames = SubResource("SpriteFrames_fa31k")
 animation = &"run"
 autoplay = "idle"
-frame_progress = 0.6152938
+frame_progress = 0.16122553
 
 [node name="SelfHitbox" type="CollisionShape2D" parent="." unique_id=706929123]
 shape = SubResource("CapsuleShape2D_fa31k")

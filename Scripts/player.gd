@@ -16,21 +16,19 @@ signal gold_changed(gold : int)
 @export var acceleration_speed : float = 0.4
 @export var stop_speed : float = 0.3
 
-@export var grid_size : int = 128
-
 @onready var mouse_indicator : Sprite2D = $MouseIndicator
 @onready var camera : Camera2D = $Camera
-
+@onready var grid_manager : GridManager = get_tree().get_first_node_in_group("GridManager")
+@onready var hud : HUD = get_tree().get_first_node_in_group("HUD")
 var camera_tween: Tween = null
 var default_zoom_level: Vector2 = Vector2(1.0, 1.0)
 var move_input : Vector2 = Vector2(0.0, 0.0)
 var selected_unit_scene : PackedScene = null
-var hud : HUD = null
 var team : Team.Id = Team.Id.BLUE
 
 func _ready() -> void:
-	hud = get_tree().get_first_node_in_group("HUD")
-
+	pass
+	
 func _physics_process(delta: float) -> void:
 	move_input = Input.get_vector("move_left", "move_right", "move_up", "move_down")
 
@@ -76,18 +74,21 @@ func _input(event: InputEvent) -> void:
 		var unit : UnitBase = selected_unit_scene.instantiate()
 		if not can_buy_unit(unit):
 			return
+		if not grid_manager.is_cell_occupied(get_mouse_snapped_position()):
+			return
 		unit.global_position = get_mouse_snapped_position()
 		get_parent().add_child(unit)
 		unit.team = team
 		unit.apply_team()
 		buy_unit(unit)
+		grid_manager.add_unit(unit)
 	if event.is_action_pressed("Unselect") and hud.sprite:
 		hud.sprite.queue_free()
 		selected_unit_scene = null
 
 func get_mouse_snapped_position() -> Vector2:
 	var mouse_position: Vector2 = camera.get_global_mouse_position()
-	return mouse_position.snapped(Vector2(grid_size, grid_size))
+	return mouse_position.snapped(Vector2(grid_manager.grid_size, grid_manager.grid_size))
 
 func buy_unit(unit : UnitBase) -> void:
 	gold -= unit.cost
