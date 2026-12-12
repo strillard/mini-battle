@@ -13,6 +13,7 @@ enum State {IDLE, ATTACKING, RUNNING}
 @export var attack_cooldown : float = 1.0
 @export var spawn_frames : SpriteFrames
 @export var data : TeamData 
+@export var team : Team.Id = Team.Id.BLUE
 @export var enabled = true
 
 @onready var sprite : AnimatedSprite2D = $AnimatedSprite2D
@@ -26,7 +27,6 @@ enum State {IDLE, ATTACKING, RUNNING}
 
 var state : State = State.IDLE
 var target_unit : UnitBase = null
-var team : Team.Id = Team.Id.BLUE
 
 func _ready() -> void:
 	health_bar.value = 100.0
@@ -110,7 +110,7 @@ func get_closest_unit() -> UnitBase:
 		return null
 	var units2 : Array[Node]
 	for unit in units:
-		if unit != self or unit.team == team:
+		if unit != self and unit.team != team:
 			units2.append(unit)
 	
 	if units2.is_empty():
