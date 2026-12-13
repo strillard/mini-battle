@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://35hmkly7gtma"]
 
-[ext_resource type="Script" uid="uid://co8usjqmd8qe7" path="res://Scripts/archer.gd" id="1_u1her"]
+[ext_resource type="Script" uid="uid://co8usjqmd8qe7" path="res://Scripts/Unit/archer.gd" id="1_u1her"]
 [ext_resource type="Texture2D" uid="uid://cp0bd0cm8ulnp" path="res://Assets/Units/Blue Units/Warrior/Warrior_Attack1.png" id="2_6v7od"]
 [ext_resource type="Texture2D" uid="uid://dxrb0pdm7lllq" path="res://Assets/Particle FX/Dust_02.png" id="2_f4tcm"]
 [ext_resource type="Texture2D" uid="uid://c2oley8m3iceo" path="res://Assets/Particle FX/Dust_01.png" id="2_j3c4r"]
