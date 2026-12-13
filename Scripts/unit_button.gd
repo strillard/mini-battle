@@ -2,9 +2,9 @@ extends Button
 
 class_name UnitButton
 
-signal unit_selected(unit : PackedScene, sprite : SpriteFrames)
+signal unit_selected(unit : UnitData.Unit_Type, sprite : SpriteFrames)
 
-@export var unit_scene : PackedScene
+@export var unit_type : UnitData.Unit_Type
 @export var team_data : TeamData
 
 var player : Player
@@ -13,4 +13,4 @@ func _ready() -> void:
 	player = get_tree().get_first_node_in_group("Player")
 
 func _on_pressed() -> void:
-	unit_selected.emit(unit_scene, team_data.skins[player.team])
+	unit_selected.emit(unit_type, team_data.skins[player.team])

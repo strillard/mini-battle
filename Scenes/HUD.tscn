@@ -1,8 +1,6 @@
 [gd_scene format=3 uid="uid://cl6f8j6i0j2yw"]
 
 [ext_resource type="Script" uid="uid://d1den0wcxa6j0" path="res://Scripts/unit_button.gd" id="1_sd512"]
-[ext_resource type="PackedScene" uid="uid://35hmkly7gtma" path="res://Scenes/Knight.tscn" id="2_jo1ms"]
-[ext_resource type="PackedScene" uid="uid://quj1cw7u7yry" path="res://Scenes/Archer.tscn" id="2_s3jbq"]
 [ext_resource type="Resource" uid="uid://bv4rn8hrbuasp" path="res://Resources/warrior.tres" id="3_c3eba"]
 [ext_resource type="Resource" uid="uid://bndbv5mq550rr" path="res://Resources/archer.tres" id="5_g8s2e"]
 
@@ -33,7 +31,7 @@ alignment = 1
 layout_mode = 2
 text = "Knight"
 script = ExtResource("1_sd512")
-unit_scene = ExtResource("2_jo1ms")
+unit_type = 2
 team_data = ExtResource("3_c3eba")
 metadata/_custom_type_script = "uid://d1den0wcxa6j0"
 
@@ -41,7 +39,7 @@ metadata/_custom_type_script = "uid://d1den0wcxa6j0"
 layout_mode = 2
 text = "Archer"
 script = ExtResource("1_sd512")
-unit_scene = ExtResource("2_s3jbq")
+unit_type = 1
 team_data = ExtResource("5_g8s2e")
 metadata/_custom_type_script = "uid://d1den0wcxa6j0"
 

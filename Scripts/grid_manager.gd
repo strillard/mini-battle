@@ -6,6 +6,9 @@ class_name GridManager
 
 var occupied_cell : Dictionary[Vector2, UnitBase]
 
+func _ready() -> void:
+	NetworkManager.grid_manager = self
+
 func is_cell_occupied(cell : Vector2) -> bool:
 	if occupied_cell.has(cell):
 		return false

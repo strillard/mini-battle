@@ -18,6 +18,8 @@ config/icon="res://icon.svg"
 [autoload]
 
 Teams="*uid://dinydr0i3q8vr"
+NetworkManager="*uid://hw21804l0eo"
+UnitData="*uid://bri4og2ap4ymt"
 
 [display]
 

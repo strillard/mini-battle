@@ -6,6 +6,7 @@ signal unit_died
 
 enum State {IDLE, ATTACKING, RUNNING}
 
+@export var id : int = randi()
 @export var cost : int = 100
 @export var max_health : float = 100.0
 @export var speed : float = 50.0
@@ -15,6 +16,7 @@ enum State {IDLE, ATTACKING, RUNNING}
 @export var data : TeamData 
 @export var team : Team.Id = Team.Id.BLUE
 @export var enabled = true
+@export var is_locally_controlled = true
 
 @onready var sprite : AnimatedSprite2D = $AnimatedSprite2D
 @onready var attack_hitboxes : Array[CollisionShape2D] = [$AttackHitboxArea/AttackHitbox, $AttackHitboxArea/AttackHitbox2, $AttackHitboxArea/AttackHitbox3]

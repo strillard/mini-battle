@@ -24,8 +24,8 @@ func _process(delta: float) -> void:
 func update_gold(gold : int):
 	gold_value_label.text = str(gold)
 
-func update_selected_unit(unit : PackedScene, sprite_frames : SpriteFrames):
-	player.selected_unit_scene = unit
+func update_selected_unit(unit : UnitData.Unit_Type, sprite_frames : SpriteFrames):
+	player.selected_unit_type = unit
 	if sprite:
 		sprite.queue_free()
 	sprite = AnimatedSprite2D.new()

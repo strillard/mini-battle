@@ -23,7 +23,7 @@ signal gold_changed(gold : int)
 var camera_tween: Tween = null
 var default_zoom_level: Vector2 = Vector2(1.0, 1.0)
 var move_input : Vector2 = Vector2(0.0, 0.0)
-var selected_unit_scene : PackedScene = null
+var selected_unit_type : UnitData.Unit_Type = UnitData.Unit_Type.NONE
 var team : Team.Id = Team.Id.BLUE
 
 func _ready() -> void:
@@ -69,22 +69,26 @@ func _process(delta: float) -> void:
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("Select") and not get_viewport().gui_get_hovered_control() != null:
-		if not selected_unit_scene:
+		if selected_unit_type == UnitData.Unit_Type.NONE:
 			return
-		var unit : UnitBase = selected_unit_scene.instantiate()
+		var unit : UnitBase = UnitData.get_packed_scene(selected_unit_type).instantiate()
 		if not can_buy_unit(unit):
 			return
 		if not grid_manager.is_cell_occupied(get_mouse_snapped_position()):
 			return
-		unit.global_position = get_mouse_snapped_position()
+		var spawn_position = get_mouse_snapped_position()
+		unit.global_position = spawn_position
 		get_parent().add_child(unit)
 		unit.team = team
 		unit.apply_team()
 		buy_unit(unit)
 		grid_manager.add_unit(unit)
+		
+		NetworkManager.notify_spawn_unit.rpc(unit.id, spawn_position)
+		
 	if event.is_action_pressed("Unselect") and hud.sprite:
 		hud.sprite.queue_free()
-		selected_unit_scene = null
+		selected_unit_type = UnitData.Unit_Type.NONE
 
 func get_mouse_snapped_position() -> Vector2:
 	var mouse_position: Vector2 = camera.get_global_mouse_position()
