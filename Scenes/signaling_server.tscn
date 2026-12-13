@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://mthltlt17wq"]
+
+[ext_resource type="Script" uid="uid://buo5nlg43egu" path="res://Scripts/Network/signaling_server.gd" id="1_ih47j"]
+
+[node name="SignalingServer" type="Node" unique_id=2034007469]
+script = ExtResource("1_ih47j")

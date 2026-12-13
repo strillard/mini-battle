@@ -93,7 +93,7 @@ func take_damage(_damage : float) -> void:
 	health -= _damage
 	
 	apply_damage_visuals()
-	NetworkManager.notify_health_change.rpc(health)
+	NetworkManager.notify_health_change.rpc(id, health)
 	
 	if health <= 0:
 		handle_death()
@@ -178,7 +178,7 @@ func spawn_fx() -> void:
 	spawn_sprite_fx.scale = Vector2(2.0, 2.0)
 	spawn_sprite_fx.sprite_frames = spawn_frames
 	spawn_sprite_fx.global_position = global_position
-	get_tree().current_scene.add_child(spawn_sprite_fx)
+	get_tree().current_scene.add_child.call_deferred(spawn_sprite_fx)
 	spawn_sprite_fx.play("spawn")
 	spawn_sprite_fx.animation_finished.connect(spawn_sprite_fx.queue_free)
 	

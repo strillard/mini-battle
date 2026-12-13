@@ -8,7 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://co7wxd6p6tcax" path="res://Assets/Units/Blue Units/Archer/Archer_Idle.png" id="4_wm3jr"]
 [ext_resource type="Texture2D" uid="uid://ba0b3hntalb7h" path="res://Assets/Units/Blue Units/Archer/Archer_Run.png" id="5_ir7l1"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_wm3jr"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ir7l1"]
 resource_local_to_scene = true
 shader = ExtResource("2_of14v")
 shader_parameter/flash_color = Color(1, 1, 1, 1)
@@ -166,7 +166,7 @@ arrow_scene = ExtResource("2_wm3jr")
 data = ExtResource("3_ir7l1")
 
 [node name="AnimatedSprite2D" parent="." index="0" unique_id=401511527]
-material = SubResource("ShaderMaterial_wm3jr")
+material = SubResource("ShaderMaterial_ir7l1")
 sprite_frames = SubResource("SpriteFrames_dgxo0")
 frame_progress = 0.0
 

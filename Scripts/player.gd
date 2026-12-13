@@ -84,7 +84,7 @@ func _input(event: InputEvent) -> void:
 		buy_unit(unit)
 		grid_manager.add_unit(unit)
 		
-		NetworkManager.notify_spawn_unit.rpc(unit.id, spawn_position)
+		NetworkManager.notify_spawn_unit.rpc(unit.id, selected_unit_type, spawn_position, unit.team)
 		
 	if event.is_action_pressed("Unselect") and hud.sprite:
 		hud.sprite.queue_free()

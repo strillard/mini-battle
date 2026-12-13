@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://xpv4b7cbscbh"]
+
+[ext_resource type="Script" uid="uid://cdi8ybpdwccm1" path="res://Scripts/Network/lobby.gd" id="1_nvaej"]
+
+[node name="Node2D" type="Node2D" unique_id=910150980]
+script = ExtResource("1_nvaej")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=864762468]
+
+[node name="ConnexionBox" type="VBoxContainer" parent="CanvasLayer" unique_id=70498425]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -144.75
+offset_top = -68.0
+offset_right = 144.75
+offset_bottom = 68.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="IpLineEdit" type="LineEdit" parent="CanvasLayer/ConnexionBox" unique_id=2110963290]
+layout_mode = 2
+text = "ws://127.0.0.1:9080"
+
+[node name="LobbyCreationButton" type="Button" parent="CanvasLayer/ConnexionBox" unique_id=997609744]
+layout_mode = 2
+text = "Create Lobby
+"
+
+[node name="LobbyCodeLineEdit" type="LineEdit" parent="CanvasLayer/ConnexionBox" unique_id=1042966743]
+layout_mode = 2
+placeholder_text = "Lobby code"
+
+[node name="JoinLobbyButton" type="Button" parent="CanvasLayer/ConnexionBox" unique_id=1481004409]
+layout_mode = 2
+text = "Join Lobby"
+
+[node name="LobbyBox" type="VBoxContainer" parent="CanvasLayer" unique_id=1659769255]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -136.75
+offset_top = -71.75
+offset_right = 136.75
+offset_bottom = 71.75
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CodeHBox" type="HBoxContainer" parent="CanvasLayer/LobbyBox" unique_id=2014944773]
+layout_mode = 2
+
+[node name="CodeLabel" type="Label" parent="CanvasLayer/LobbyBox/CodeHBox" unique_id=2025003242]
+layout_mode = 2
+text = "Code : "
+
+[node name="CodeLineEdit" type="LineEdit" parent="CanvasLayer/LobbyBox/CodeHBox" unique_id=1753722899]
+layout_mode = 2
+editable = false
+
+[node name="CopyCodeButton" type="Button" parent="CanvasLayer/LobbyBox/CodeHBox" unique_id=87603409]
+layout_mode = 2
+text = "Copy"
+
+[node name="PlayerList" type="ItemList" parent="CanvasLayer/LobbyBox" unique_id=764709910]
+custom_minimum_size = Vector2(0, 160)
+layout_mode = 2
+
+[node name="StartButton" type="Button" parent="CanvasLayer/LobbyBox" unique_id=489333427]
+layout_mode = 2
+text = "Start"
+
+[node name="LeaveButton" type="Button" parent="CanvasLayer/LobbyBox" unique_id=1285052860]
+layout_mode = 2
+text = "Leave"
+
+[node name="StatusLabel" type="Label" parent="CanvasLayer" unique_id=1040449421]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 23.0
+grow_horizontal = 2
