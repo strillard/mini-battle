@@ -31,12 +31,18 @@ var state : State = State.IDLE
 var target_unit : UnitBase = null
 
 func _ready() -> void:
+	while (is_locally_controlled && UnitData.active_units.has(id)) :
+		id = randi()
+	UnitData.active_units.set(id, self)
+	
 	health_bar.value = 100.0
 	
 	apply_team()
 	spawn_fx()
 
 func _physics_process(delta: float) -> void:
+	if not is_locally_controlled: return
+	
 	if not target_unit:
 		target_unit = get_closest_unit()
 		
@@ -47,7 +53,7 @@ func _physics_process(delta: float) -> void:
 		var target_pos : Vector2 = target_unit.global_position
 		var direction : Vector2 = (target_pos - global_position).normalized()
 		var dx : float = target_unit.global_position.x - global_position.x
-
+		
 		if dx > 1.0:
 			sprite.flip_h = false
 			attack_hitbox_area.scale.x = 1.0
@@ -56,30 +62,43 @@ func _physics_process(delta: float) -> void:
 			sprite.flip_h = true
 			
 		if state != State.ATTACKING:
-			state = State.RUNNING
+			change_state(State.RUNNING)
 			velocity = direction * speed
 			move_and_slide()
-	else:
-		state = State.IDLE
+			
+		if Engine.get_physics_frames() % 3 == 0:
+			NetworkManager.update_position.rpc(id, global_position, sprite.flip_h)
+			
+	elif (state != State.IDLE):
+		change_state(State.IDLE)
 	
 	if velocity.length_squared() >= 0.1 and state == State.RUNNING:
 		sprite.play("run")
-		state = State.RUNNING
+		change_state(State.RUNNING)
 		return
 	if state == State.ATTACKING:
 		sprite.play("attack")
 		return
 	else:
 		sprite.play("idle")
-		state = State.IDLE
+		if (state != State.IDLE):
+			change_state(State.IDLE)
 		return
 		
 func apply_team() -> void:
 	sprite.sprite_frames = data.skins[team]
 
 func take_damage(_damage : float) -> void:
+	if (!is_locally_controlled) : return
 	health -= _damage
 	
+	apply_damage_visuals()
+	NetworkManager.notify_health_change.rpc(health)
+	
+	if health <= 0:
+		handle_death()
+
+func apply_damage_visuals() -> void :
 	var new_health : float = health * 100.0 / max_health / 100.0
 	
 	var tween = create_tween()
@@ -87,17 +106,22 @@ func take_damage(_damage : float) -> void:
 	
 	animation_player.stop(false)
 	animation_player.play("damage_flash")
-	
-	if health <= 0:
-		handle_death()
-	
+
 func handle_death() -> void:
+	if (is_locally_controlled) :
+		NetworkManager.notify_unit_death.rpc(id)
+	UnitData.active_units.erase(id)
 	unit_died.emit()
 	death_fx()
 	queue_free()
+	
+func change_state(new_state: State) -> void :
+	state = new_state
+	if is_locally_controlled :
+		NetworkManager.notify_state_change.rpc(id, new_state)
 
 func attack() -> void:
-	state = State.ATTACKING
+	change_state(State.ATTACKING)
 
 # detection d'un ennemi dans la zone d'attaque
 func _on_area_2d_body_entered(body: Node2D) -> void:
@@ -131,12 +155,12 @@ func get_closest_unit() -> UnitBase:
 
 # detection ennemi dans la hitbox d'attaque 
 func _on_attack_hitbox_body_entered(body: Node2D) -> void:
-	if body is UnitBase and body != self:
-		body.take_damage(damage)
+	if body is UnitBase and body.team != team:
+		NetworkManager.notify_attack_enemy.rpc(body.id, damage)
 
 
 func _on_animated_sprite_2d_frame_changed() -> void:
-	if state == State.ATTACKING and sprite.frame == 2:
+	if state == State.ATTACKING and sprite.frame == 2 and is_locally_controlled:
 		for hitbox in attack_hitboxes:
 			hitbox.disabled = false
 	else:
@@ -147,7 +171,7 @@ func _on_animated_sprite_2d_frame_changed() -> void:
 func _on_area_2d_body_exited(body: Node2D) -> void:
 	if body == target_unit:
 		target_unit = null
-	state = State.IDLE
+	change_state(State.IDLE)
 	
 func spawn_fx() -> void:
 	var spawn_sprite_fx : AnimatedSprite2D = AnimatedSprite2D.new()

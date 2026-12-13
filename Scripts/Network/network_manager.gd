@@ -16,6 +16,40 @@ func notify_spawn_unit(
 	unit.id = unit_id
 	unit.global_position = unit_position
 	unit.team = unit_team
+	unit.is_locally_controlled = false
 	unit.apply_team()
 	get_parent().add_child(unit) # Probablement pas le bon noeud car chargé globalement, à changer
 	grid_manager.add_unit(unit)
+
+# TODO Remplacer tous les "call_local" par "call_remote" une fois que le multi est mis en place
+@rpc("any_peer", "call_local", "reliable")
+func notify_attack_enemy(unit_id : int, damage : int) -> void :
+	var target_unit = UnitData.get_unit(unit_id)
+	target_unit.take_damage(damage)
+	
+
+@rpc("any_peer", "call_local", "reliable")
+func notify_unit_death(unit_id : int) -> void :
+	var unit = UnitData.get_unit(unit_id)
+	if (!unit.is_locally_controlled) :
+		unit.handle_death()
+
+@rpc("any_peer", "call_local", "reliable")
+func notify_health_change(unit_id : int, new_health: float) -> void :
+	var unit = UnitData.get_unit(unit_id)
+	if (unit && !unit.is_locally_controlled) :
+		unit.health = new_health
+		unit.apply_damage_visuals()
+
+@rpc("any_peer", "call_local", "reliable")
+func notify_state_change(unit_id : int, new_state : UnitBase.State) -> void :
+	var unit = UnitData.get_unit(unit_id)
+	if (unit && !unit.is_locally_controlled) :
+		unit.change_state(new_state)
+
+@rpc("any_peer", "call_remote", "unreliable_ordered")
+func update_position(unit_id : int, new_position : Vector2, is_flipped : bool) -> void :
+	var unit = UnitData.get_unit(unit_id)
+	if (unit && !unit.is_locally_controlled) :
+		unit.global_position = new_position
+		unit.sprite.flip_h = is_flipped

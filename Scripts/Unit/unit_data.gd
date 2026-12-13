@@ -7,5 +7,10 @@ const UNIT_SCENES: Dictionary = {
 	Unit_Type.KNIGHT: preload("res://Scenes/Knight.tscn")
 }
 
+var active_units: Dictionary[int, UnitBase]
+
 func get_packed_scene(unit_type : Unit_Type) -> PackedScene :
 	return UNIT_SCENES.get(unit_type)
+
+func get_unit(id: int) -> UnitBase :
+	return active_units.get(id)
