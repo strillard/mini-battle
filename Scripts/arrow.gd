@@ -9,7 +9,7 @@ class_name Arrow
 @onready var bounce_angle : int = 70
 @onready var destroy_timer : Timer = $DestroyTimer
 
-var owner_unit : UnitBase = null
+var team : Team.Id
 
 var move_direction : Vector2 
 
@@ -19,7 +19,7 @@ func _process(delta: float) -> void:
 	rotation = move_direction.angle()
 
 func _on_body_entered(body: Node2D) -> void:
-	if body is UnitBase and not body == owner_unit:
+	if body is UnitBase and not body.team == team:
 		body.take_damage(damage)
 		queue_free()
 

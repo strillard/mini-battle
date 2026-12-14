@@ -4,7 +4,6 @@ class_name Player
 
 signal gold_changed(gold : int)
 
-@export var knight_unit : PackedScene
 @export var gold : int = 1000
 
 @export var max_zoom: Vector2 = Vector2(7.0, 7.0)

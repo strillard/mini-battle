@@ -19,9 +19,17 @@ func notify_spawn_unit(
 	unit.team = unit_team
 	unit.is_locally_controlled = false
 	get_parent().add_child(unit) # Probablement pas le bon noeud car chargé globalement, à changer
+	unit.apply_team()
 	grid_manager.add_unit(unit)
 
-# TODO Remplacer tous les "call_local" par "call_remote" une fois que le multi est mis en place
+@rpc("any_peer", "call_remote", "reliable")
+func notify_spawn_arrow(arrow_position : Vector2, arrow_team : Team.Id, arrow_move_direction : Vector2):
+	var arrow : Arrow = UnitData.ARROW_SCENE.instantiate()
+	arrow.move_direction = arrow_move_direction
+	arrow.global_position = arrow_position
+	arrow.team = arrow_team
+	get_parent().add_child(arrow)
+
 @rpc("any_peer", "call_remote", "reliable")
 func notify_attack_enemy(unit_id : int, damage : int) -> void :
 	var target_unit = UnitData.get_unit(unit_id)

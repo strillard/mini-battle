@@ -1,7 +1,6 @@
 [gd_scene format=4 uid="uid://8ehg52tylkxt"]
 
 [ext_resource type="Script" uid="uid://djpxa6gmoitkb" path="res://Scripts/main.gd" id="1_6bp64"]
-[ext_resource type="PackedScene" uid="uid://35hmkly7gtma" path="res://Scenes/Knight.tscn" id="1_jjgbg"]
 [ext_resource type="PackedScene" uid="uid://dor4uostv6bde" path="res://Scenes/Player.tscn" id="2_bo1nx"]
 [ext_resource type="PackedScene" uid="uid://cl6f8j6i0j2yw" path="res://Scenes/HUD.tscn" id="3_8gbba"]
 [ext_resource type="Script" uid="uid://b3agyuekupb0a" path="res://Scripts/hud.gd" id="4_jjvhh"]
@@ -80,7 +79,6 @@ tile_set = SubResource("TileSet_fa31k")
 collision_enabled = false
 
 [node name="Player" parent="." unique_id=595510166 instance=ExtResource("2_bo1nx")]
-knight_unit = ExtResource("1_jjgbg")
 
 [node name="Hud" parent="." unique_id=933655188 groups=["HUD"] instance=ExtResource("3_8gbba")]
 script = ExtResource("4_jjvhh")

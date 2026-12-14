@@ -41,6 +41,7 @@ func _ready() -> void:
 	spawn_fx()
 
 func _physics_process(delta: float) -> void:
+	update_animations()
 	if not is_locally_controlled: return
 	
 	if not target_unit:
@@ -73,18 +74,24 @@ func _physics_process(delta: float) -> void:
 		change_state(State.IDLE)
 	
 	if velocity.length_squared() >= 0.1 and state == State.RUNNING:
-		sprite.play("run")
 		change_state(State.RUNNING)
 		return
 	if state == State.ATTACKING:
-		sprite.play("attack")
 		return
 	else:
-		sprite.play("idle")
 		if (state != State.IDLE):
 			change_state(State.IDLE)
 		return
-		
+
+func update_animations() -> void:
+	match state:
+		State.RUNNING:
+			sprite.play("run")
+		State.ATTACKING:
+			sprite.play("attack")
+		State.IDLE:
+			sprite.play("idle")
+
 func apply_team() -> void:
 	sprite.sprite_frames = data.skins[team]
 
