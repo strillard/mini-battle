@@ -9,6 +9,10 @@ var in_lobby : bool = false
 var leaving : bool = false
 var starting : bool = false
 
+var require_two_teams : bool = false
+var current_team : int = 0
+var player_teams : Dictionary = {}
+
 @onready var url_edit : LineEdit = $CanvasLayer/ConnexionBox/IpLineEdit
 @onready var code_edit : LineEdit = $CanvasLayer/ConnexionBox/LobbyCodeLineEdit
 @onready var host_button : Button = $CanvasLayer/ConnexionBox/LobbyCreationButton
@@ -16,6 +20,7 @@ var starting : bool = false
 @onready var lobby_code_edit : LineEdit = $CanvasLayer/LobbyBox/CodeHBox/CodeLineEdit
 @onready var copy_button : Button = $CanvasLayer/LobbyBox/CodeHBox/CopyCodeButton
 @onready var player_list : ItemList = $CanvasLayer/LobbyBox/PlayerList
+@onready var team_select_button : OptionButton = $CanvasLayer/LobbyBox/TeamSelectButton
 @onready var start_button : Button = $CanvasLayer/LobbyBox/StartButton
 @onready var leave_button : Button = $CanvasLayer/LobbyBox/LeaveButton
 @onready var status_label : Label = $CanvasLayer/StatusLabel
@@ -29,6 +34,11 @@ func _ready() -> void:
 	copy_button.pressed.connect(func() -> void: DisplayServer.clipboard_set(lobby_code_edit.text))
 	start_button.pressed.connect(_on_start_pressed)
 	leave_button.pressed.connect(_on_leave_pressed)
+	team_select_button.item_selected.connect(_on_team_select_button_item_selected)
+	
+	for team_id in Team.Id:
+		team_select_button.add_item(str(team_id))
+	_on_team_select_button_item_selected(0)
 	
 	MultiplayerClient.connected.connect(_on_connected)
 	MultiplayerClient.lobby_joined.connect(_on_lobby_joined)
@@ -87,12 +97,13 @@ func _on_start_pressed() -> void:
 	starting = true
 	start_button.disabled = true
 	MultiplayerClient.seal_lobby()  # plus personne ne peut rejoindre
-	_load_game.rpc()
+	_load_game.rpc(player_teams.duplicate())
 
 # peer 1 == créateur du lobby
 # lui seulement peut lancer la partie 
 @rpc("authority", "call_local", "reliable")
-func _load_game() -> void:
+func _load_game(final_teams : Dictionary) -> void:
+	GameSession.set_teams(final_teams)
 	get_tree().change_scene_to_file(game_scene)
 
 func _on_connected(_id: int, _use_mesh: bool) -> void:
@@ -133,9 +144,11 @@ func _player_label(id: int, is_ready: bool, is_me: bool = false) -> String:
 	if id == 1:
 		text += " (Host)"
 	if is_me:
-		text += " (you)"
+		text += " (You)"
 	elif not is_ready:
-		text += " - joining..."
+		text += " - connecting..."
+	if player_teams.has(id):
+		text += " - " + str(Team.Id.find_key(player_teams[id])).capitalize()
 	return text
 
 func _refresh_players() -> void:
@@ -166,7 +179,33 @@ func _refresh_players() -> void:
 			status_label.text = "Not enough players (min %d)..." % min_players
 		elif not all_ready:
 			status_label.text = "Connecting..."
+		elif not _teams_ok():
+			status_label.text = "Players need to be in 2 different teams"
 		else:
 			status_label.text = "All players are ready"
 	else:
 		status_label.text = "Waiting for host to start the game..."
+
+func _on_team_select_button_item_selected(index : int) -> void:
+	if starting:
+		return
+	current_team = team_select_button.get_item_id(index)
+	player_teams[multiplayer.get_unique_id()] = current_team
+	_set_team.rpc(current_team)
+	_refresh_players()
+ 
+@rpc("any_peer", "call_remote", "reliable")
+func _set_team(team_id: int) -> void:
+	if not Team.Id.values().has(team_id):
+		return  # valeur invalide : ignorée
+	var sender := multiplayer.get_remote_sender_id()
+	player_teams[sender] = team_id
+	_refresh_players()
+ 
+func _teams_ok() -> bool:
+	if not require_two_teams:
+		return true
+	var distinct : Dictionary = {}
+	for t in player_teams.values():
+		distinct[t] = true
+	return distinct.size() >= 2

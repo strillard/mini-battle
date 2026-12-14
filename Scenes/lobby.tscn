@@ -70,6 +70,9 @@ text = "Copy"
 custom_minimum_size = Vector2(0, 160)
 layout_mode = 2
 
+[node name="TeamSelectButton" type="OptionButton" parent="CanvasLayer/LobbyBox" unique_id=202132685]
+layout_mode = 2
+
 [node name="StartButton" type="Button" parent="CanvasLayer/LobbyBox" unique_id=489333427]
 layout_mode = 2
 text = "Start"

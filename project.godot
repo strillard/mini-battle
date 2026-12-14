@@ -21,6 +21,7 @@ MultiplayerClient="*uid://pwcowum2ijxk"
 Teams="*uid://dinydr0i3q8vr"
 NetworkManager="*uid://hw21804l0eo"
 UnitData="*uid://bri4og2ap4ymt"
+GameSession="*uid://cv3t0ut1f8pmu"
 
 [display]
 

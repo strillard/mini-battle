@@ -88,7 +88,3 @@ script = ExtResource("4_jjvhh")
 [node name="GridManager" type="Node" parent="." unique_id=881674179 groups=["GridManager"]]
 script = ExtResource("6_21xkr")
 metadata/_custom_type_script = "uid://cdy4t43vemexo"
-
-[node name="Knight" parent="." unique_id=2142947544 instance=ExtResource("1_jjgbg")]
-position = Vector2(-400, 1)
-team = 1

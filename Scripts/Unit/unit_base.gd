@@ -125,7 +125,7 @@ func attack() -> void:
 
 # detection d'un ennemi dans la zone d'attaque
 func _on_area_2d_body_entered(body: Node2D) -> void:
-	if body == self:
+	if body == self or body.team == team:
 		return
 	attack()
 	

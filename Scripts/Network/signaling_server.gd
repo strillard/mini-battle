@@ -191,7 +191,7 @@ func poll() -> void:
 
 func _join_lobby(peer: Peer, lobby: String, mesh: bool) -> bool:
 	if lobby.is_empty():
-		for _i in 32:
+		for _i in 4:
 			lobby += char(_alfnum[rand.randi_range(0, ALFNUM.length() - 1)])
 		lobbies[lobby] = Lobby.new(peer.id, mesh)
 	elif not lobbies.has(lobby):

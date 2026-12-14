@@ -1,152 +1,12 @@
 [gd_scene format=3 uid="uid://35hmkly7gtma"]
 
-[ext_resource type="Script" uid="uid://co8usjqmd8qe7" path="res://Scripts/Unit/archer.gd" id="1_u1her"]
+[ext_resource type="Script" uid="uid://ckuvo1lwi1vb" path="res://Scripts/Unit/unit_base.gd" id="1_u1her"]
 [ext_resource type="Texture2D" uid="uid://cp0bd0cm8ulnp" path="res://Assets/Units/Blue Units/Warrior/Warrior_Attack1.png" id="2_6v7od"]
-[ext_resource type="Texture2D" uid="uid://dxrb0pdm7lllq" path="res://Assets/Particle FX/Dust_02.png" id="2_f4tcm"]
-[ext_resource type="Texture2D" uid="uid://c2oley8m3iceo" path="res://Assets/Particle FX/Dust_01.png" id="2_j3c4r"]
+[ext_resource type="SpriteFrames" uid="uid://ky7h7qlwth4k" path="res://Resources/unit_spawn_frames.tres" id="2_f4tcm"]
 [ext_resource type="Texture2D" uid="uid://q4aedcljr346" path="res://Assets/Units/Blue Units/Warrior/Warrior_Run.png" id="2_sv1xq"]
 [ext_resource type="Shader" uid="uid://b1vjnem612fbt" path="res://damage_flash.gdshader" id="2_u1her"]
 [ext_resource type="Texture2D" uid="uid://dxef7snaxovnw" path="res://Assets/Units/Blue Units/Warrior/Warrior_Idle.png" id="2_x8ec4"]
 [ext_resource type="Resource" uid="uid://bv4rn8hrbuasp" path="res://Resources/warrior.tres" id="4_omj3b"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_naed4"]
-atlas = ExtResource("2_f4tcm")
-region = Rect2(0, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_mgxmx"]
-atlas = ExtResource("2_f4tcm")
-region = Rect2(64, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_6vqe7"]
-atlas = ExtResource("2_f4tcm")
-region = Rect2(128, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_3wmur"]
-atlas = ExtResource("2_f4tcm")
-region = Rect2(192, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_jt55o"]
-atlas = ExtResource("2_f4tcm")
-region = Rect2(256, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_qclhr"]
-atlas = ExtResource("2_f4tcm")
-region = Rect2(320, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_x2jb0"]
-atlas = ExtResource("2_f4tcm")
-region = Rect2(384, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ciq1a"]
-atlas = ExtResource("2_f4tcm")
-region = Rect2(448, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ly27x"]
-atlas = ExtResource("2_f4tcm")
-region = Rect2(512, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ma8bt"]
-atlas = ExtResource("2_f4tcm")
-region = Rect2(576, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ulmws"]
-atlas = ExtResource("2_j3c4r")
-region = Rect2(0, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_p5o52"]
-atlas = ExtResource("2_j3c4r")
-region = Rect2(64, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_07rfm"]
-atlas = ExtResource("2_j3c4r")
-region = Rect2(128, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_72u1s"]
-atlas = ExtResource("2_j3c4r")
-region = Rect2(192, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_axxm0"]
-atlas = ExtResource("2_j3c4r")
-region = Rect2(256, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_totem"]
-atlas = ExtResource("2_j3c4r")
-region = Rect2(320, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_wmuq7"]
-atlas = ExtResource("2_j3c4r")
-region = Rect2(384, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_xo3ld"]
-atlas = ExtResource("2_j3c4r")
-region = Rect2(448, 0, 64, 64)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_u1her"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_naed4")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_mgxmx")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_6vqe7")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_3wmur")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_jt55o")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_qclhr")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_x2jb0")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ciq1a")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ly27x")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ma8bt")
-}],
-"loop": 0,
-"name": &"death",
-"speed": 15.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ulmws")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_p5o52")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_07rfm")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_72u1s")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_axxm0")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_totem")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_wmuq7")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_xo3ld")
-}],
-"loop": 0,
-"name": &"spawn",
-"speed": 10.0
-}]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_6v7od"]
 resource_local_to_scene = true
@@ -358,7 +218,7 @@ _data = {
 
 [node name="Knight" type="CharacterBody2D" unique_id=2142947544 groups=["Unit"]]
 script = ExtResource("1_u1her")
-spawn_frames = SubResource("SpriteFrames_u1her")
+spawn_frames = ExtResource("2_f4tcm")
 data = ExtResource("4_omj3b")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=401511527]

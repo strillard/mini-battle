@@ -27,11 +27,10 @@ var selected_unit_type : UnitData.Unit_Type = UnitData.Unit_Type.NONE
 var team : Team.Id = Team.Id.BLUE
 
 func _ready() -> void:
-	pass
+	team = GameSession.get_team(multiplayer.get_unique_id())
 	
 func _physics_process(delta: float) -> void:
 	move_input = Input.get_vector("move_left", "move_right", "move_up", "move_down")
-
 	# smooth movement
 	if move_input.length() > 0:
 		velocity = velocity.lerp(move_input * movement_speed, acceleration_speed)
