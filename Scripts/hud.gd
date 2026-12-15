@@ -2,7 +2,8 @@ extends CanvasLayer
 
 class_name HUD
 
-@onready var gold_value_label : Label = $GoldValueLabel
+@onready var gold_value_label : Label = $GoldHBox/GoldValueLabel
+@onready var animation_player : AnimationPlayer = $AnimationPlayer
 
 var player : Player = null
 var sprite : AnimatedSprite2D # preview sur la map
@@ -22,6 +23,7 @@ func _process(delta: float) -> void:
 		sprite.global_position = player.get_mouse_snapped_position()
 
 func update_gold(gold : int):
+	animation_player.play("gold_changed")
 	gold_value_label.text = str(gold)
 
 func update_selected_unit(unit : UnitData.Unit_Type, sprite_frames : SpriteFrames):

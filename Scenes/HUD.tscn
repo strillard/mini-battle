@@ -1,17 +1,71 @@
 [gd_scene format=3 uid="uid://cl6f8j6i0j2yw"]
 
+[ext_resource type="FontFile" uid="uid://cvadmwgor07is" path="res://Assets/m6x11.ttf" id="1_s3jbq"]
 [ext_resource type="Script" uid="uid://d1den0wcxa6j0" path="res://Scripts/unit_button.gd" id="1_sd512"]
+[ext_resource type="Texture2D" uid="uid://cugf2201t1fim" path="res://Assets/UI Elements/UI Elements/Icons/Icon_03.png" id="2_c3eba"]
 [ext_resource type="Resource" uid="uid://bv4rn8hrbuasp" path="res://Resources/warrior.tres" id="3_c3eba"]
 [ext_resource type="Resource" uid="uid://bndbv5mq550rr" path="res://Resources/archer.tres" id="5_g8s2e"]
 
+[sub_resource type="LabelSettings" id="LabelSettings_psnte"]
+font = ExtResource("1_s3jbq")
+font_size = 42
+
+[sub_resource type="Animation" id="Animation_g8s2e"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("GoldHBox:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_c3eba"]
+resource_name = "gold_changed"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("GoldHBox:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.10000001, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.2, 1.2), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_g8s2e"]
+_data = {
+&"RESET": SubResource("Animation_g8s2e"),
+&"gold_changed": SubResource("Animation_c3eba")
+}
+
 [node name="Hud" type="CanvasLayer" unique_id=933655188]
 
-[node name="GoldValueLabel" type="Label" parent="." unique_id=879878228]
-offset_left = 11.0
-offset_top = 10.0
-offset_right = 51.0
-offset_bottom = 33.0
+[node name="GoldHBox" type="HBoxContainer" parent="." unique_id=826732136]
+offset_left = 15.0
+offset_top = 13.0
+offset_right = 116.0
+offset_bottom = 55.0
+
+[node name="GoldValueLabel" type="Label" parent="GoldHBox" unique_id=879878228]
+layout_mode = 2
 text = "100"
+label_settings = SubResource("LabelSettings_psnte")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="GoldHBox" unique_id=1438050417]
+layout_mode = 2
+texture = ExtResource("2_c3eba")
+expand_mode = 2
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1892197242]
 anchors_preset = 7
@@ -42,6 +96,9 @@ script = ExtResource("1_sd512")
 unit_type = 1
 team_data = ExtResource("5_g8s2e")
 metadata/_custom_type_script = "uid://d1den0wcxa6j0"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=367776019]
+libraries/ = SubResource("AnimationLibrary_g8s2e")
 
 [connection signal="pressed" from="HBoxContainer/UnitButton2" to="HBoxContainer/UnitButton2" method="_on_pressed"]
 [connection signal="pressed" from="HBoxContainer/UnitButton" to="HBoxContainer/UnitButton" method="_on_pressed"]

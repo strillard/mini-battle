@@ -72,20 +72,27 @@ func _input(event: InputEvent) -> void:
 		var unit : UnitBase = UnitData.get_packed_scene(selected_unit_type).instantiate()
 		if not can_buy_unit(unit):
 			return
-		if not grid_manager.is_cell_occupied(get_mouse_snapped_position()):
+		if grid_manager.is_cell_occupied(get_mouse_snapped_position()):
 			return
 		var spawn_position = get_mouse_snapped_position()
 		unit.global_position = spawn_position
+		grid_manager.add_unit(unit)
 		get_parent().add_child(unit)
 		unit.team = team
 		unit.apply_team()
 		buy_unit(unit)
-		grid_manager.add_unit(unit)
 		
 		NetworkManager.notify_spawn_unit.rpc(unit.id, selected_unit_type, spawn_position, unit.team)
 		
-	if event.is_action_pressed("Unselect") and hud.sprite:
-		hud.sprite.queue_free()
+	if event.is_action_pressed("Unselect"):
+		print(get_mouse_snapped_position())
+		if grid_manager.is_cell_occupied(get_mouse_snapped_position()):
+			var unit : UnitBase = grid_manager.get_unit_at_position(get_mouse_snapped_position())
+			sell_unit(unit)
+			grid_manager.remove_unit(unit)
+			unit.queue_free()
+		if hud.sprite:
+			hud.sprite.queue_free()
 		selected_unit_type = UnitData.Unit_Type.NONE
 
 func get_mouse_snapped_position() -> Vector2:
@@ -95,7 +102,10 @@ func get_mouse_snapped_position() -> Vector2:
 func buy_unit(unit : UnitBase) -> void:
 	gold -= unit.cost
 	gold_changed.emit(gold)
-	pass
+	
+func sell_unit(unit : UnitBase) -> void:
+	gold += unit.cost
+	gold_changed.emit(gold)
 	
 func can_buy_unit(unit : UnitBase):
 	return gold >= unit.cost
