@@ -4,7 +4,6 @@ class_name Player
 
 signal gold_changed(gold : int)
 
-@export var gold : int = 1000
 
 @export var max_zoom: Vector2 = Vector2(7.0, 7.0)
 @export var min_zoom: Vector2 = Vector2(1.0, 1.0)
@@ -26,9 +25,11 @@ var default_zoom_level: Vector2 = Vector2(1.0, 1.0)
 var move_input : Vector2 = Vector2(0.0, 0.0)
 var selected_unit_type : UnitData.Unit_Type = UnitData.Unit_Type.NONE
 var team : Team.Id = Team.Id.BLUE
+var gold : int = 0
 
 func _ready() -> void:
 	team = GameSession.get_team(multiplayer.get_unique_id())
+	gold = GameSession.player_starting_gold
 	
 func _physics_process(delta: float) -> void:
 	move_input = Input.get_vector("move_left", "move_right", "move_up", "move_down")

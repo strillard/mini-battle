@@ -73,6 +73,20 @@ layout_mode = 2
 [node name="TeamSelectButton" type="OptionButton" parent="CanvasLayer/LobbyBox" unique_id=202132685]
 layout_mode = 2
 
+[node name="GoldHBox" type="HBoxContainer" parent="CanvasLayer/LobbyBox" unique_id=96797533]
+layout_mode = 2
+
+[node name="GoldLabel" type="Label" parent="CanvasLayer/LobbyBox/GoldHBox" unique_id=1877175899]
+layout_mode = 2
+text = "Starting gold : "
+
+[node name="GoldSpinBox" type="SpinBox" parent="CanvasLayer/LobbyBox/GoldHBox" unique_id=1470412774]
+layout_mode = 2
+max_value = 50000.0
+step = 100.0
+value = 15000.0
+rounded = true
+
 [node name="StartButton" type="Button" parent="CanvasLayer/LobbyBox" unique_id=489333427]
 layout_mode = 2
 text = "Start"

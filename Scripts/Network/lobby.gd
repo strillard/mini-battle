@@ -21,6 +21,7 @@ var player_teams : Dictionary = {}
 @onready var copy_button : Button = $CanvasLayer/LobbyBox/CodeHBox/CopyCodeButton
 @onready var player_list : ItemList = $CanvasLayer/LobbyBox/PlayerList
 @onready var team_select_button : OptionButton = $CanvasLayer/LobbyBox/TeamSelectButton
+@onready var gold_spin_box : SpinBox = $CanvasLayer/LobbyBox/GoldHBox/GoldSpinBox
 @onready var start_button : Button = $CanvasLayer/LobbyBox/StartButton
 @onready var leave_button : Button = $CanvasLayer/LobbyBox/LeaveButton
 @onready var status_label : Label = $CanvasLayer/StatusLabel
@@ -35,6 +36,7 @@ func _ready() -> void:
 	start_button.pressed.connect(_on_start_pressed)
 	leave_button.pressed.connect(_on_leave_pressed)
 	team_select_button.item_selected.connect(_on_team_select_button_item_selected)
+	gold_spin_box.value_changed.connect(_on_gold_spin_box_value_changed)
 	
 	for team_id in Team.Id:
 		team_select_button.add_item(str(team_id))
@@ -209,3 +211,7 @@ func _teams_ok() -> bool:
 	for t in player_teams.values():
 		distinct[t] = true
 	return distinct.size() >= 2
+	
+func _on_gold_spin_box_value_changed(value : float) -> void:
+	GameSession.set_starting_gold(int(value))
+	
