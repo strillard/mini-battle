@@ -82,7 +82,7 @@ text = "Starting gold : "
 
 [node name="GoldSpinBox" type="SpinBox" parent="CanvasLayer/LobbyBox/GoldHBox" unique_id=1470412774]
 layout_mode = 2
-max_value = 50000.0
+max_value = 5000.0
 step = 100.0
 value = 1500.0
 rounded = true
