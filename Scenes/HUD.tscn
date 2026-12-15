@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://cl6f8j6i0j2yw"]
 
 [ext_resource type="FontFile" uid="uid://cvadmwgor07is" path="res://Assets/m6x11.ttf" id="1_s3jbq"]
-[ext_resource type="Script" uid="uid://d1den0wcxa6j0" path="res://Scripts/unit_button.gd" id="1_sd512"]
+[ext_resource type="Script" uid="uid://d1den0wcxa6j0" path="res://Scripts/HUD/unit_button.gd" id="1_sd512"]
 [ext_resource type="Texture2D" uid="uid://cugf2201t1fim" path="res://Assets/UI Elements/UI Elements/Icons/Icon_03.png" id="2_c3eba"]
 [ext_resource type="Resource" uid="uid://bv4rn8hrbuasp" path="res://Resources/warrior.tres" id="3_c3eba"]
 [ext_resource type="Resource" uid="uid://bndbv5mq550rr" path="res://Resources/archer.tres" id="5_g8s2e"]
-[ext_resource type="PackedScene" uid="uid://djg0eytehdor1" path="res://Scenes/ready_button.tscn" id="6_g8s2e"]
+[ext_resource type="PackedScene" uid="uid://da1bcuc3p6sj3" path="res://Scenes/ready_button.tscn" id="6_g8s2e"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_psnte"]
 font = ExtResource("1_s3jbq")

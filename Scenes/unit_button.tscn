@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c21mc56h128r5"]
 
-[ext_resource type="Script" uid="uid://d1den0wcxa6j0" path="res://Scripts/unit_button.gd" id="1_x8wpb"]
+[ext_resource type="Script" uid="uid://d1den0wcxa6j0" path="res://Scripts/HUD/unit_button.gd" id="1_x8wpb"]
 
 [node name="UnitButton" type="Button" unique_id=311654675 groups=["UnitButton"]]
 anchors_preset = 15

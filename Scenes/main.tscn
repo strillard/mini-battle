@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://djpxa6gmoitkb" path="res://Scripts/main.gd" id="1_6bp64"]
 [ext_resource type="PackedScene" uid="uid://dor4uostv6bde" path="res://Scenes/Player.tscn" id="2_bo1nx"]
 [ext_resource type="PackedScene" uid="uid://cl6f8j6i0j2yw" path="res://Scenes/HUD.tscn" id="3_8gbba"]
-[ext_resource type="Script" uid="uid://b3agyuekupb0a" path="res://Scripts/hud.gd" id="4_jjvhh"]
+[ext_resource type="Script" uid="uid://b3agyuekupb0a" path="res://Scripts/HUD/hud.gd" id="4_jjvhh"]
 [ext_resource type="Texture2D" uid="uid://c4n8qgcabvljc" path="res://Assets/Terrain/Tileset/Tilemap_color2.png" id="5_kry3j"]
 [ext_resource type="Script" uid="uid://cdy4t43vemexo" path="res://Scripts/grid_manager.gd" id="6_21xkr"]
 
