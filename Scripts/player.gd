@@ -131,3 +131,4 @@ func toggle_ready_state() -> void:
 func check_to_start_game() -> void:
 	if is_ready and enemy_is_ready :
 		UnitData.enable_units()
+		game_started.emit()

@@ -8,3 +8,5 @@ offset_bottom = 165.0
 text = "Prêt !"
 script = ExtResource("1_pwcwa")
 metadata/_custom_type_script = "uid://uox4n4jswga4"
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]
