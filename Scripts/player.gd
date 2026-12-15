@@ -11,7 +11,7 @@ signal gold_changed(gold : int)
 @export var scroll_sensitivity: Vector2 = Vector2(0.2, 0.2)
 @export var zoom_speed: float = 0.1
 
-@export var movement_speed : float = 100
+@export var movement_speed : float = 400
 @export var acceleration_speed : float = 0.4
 @export var stop_speed : float = 0.3
 
@@ -19,6 +19,8 @@ signal gold_changed(gold : int)
 @onready var camera : Camera2D = $Camera
 @onready var grid_manager : GridManager = get_tree().get_first_node_in_group("GridManager")
 @onready var hud : HUD = get_tree().get_first_node_in_group("HUD")
+@onready var tile_map : TileMapLayer = get_tree().get_first_node_in_group("TileMap")
+
 var camera_tween: Tween = null
 var default_zoom_level: Vector2 = Vector2(1.0, 1.0)
 var move_input : Vector2 = Vector2(0.0, 0.0)
@@ -66,26 +68,26 @@ func _process(delta: float) -> void:
 			camera_tween.set_trans(Tween.TRANS_CUBIC)
 
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("Select") and not get_viewport().gui_get_hovered_control() != null:
+	if event.is_action_pressed("Select") and get_viewport().gui_get_hovered_control() == null:
 		if selected_unit_type == UnitData.Unit_Type.NONE:
 			return
 		var unit : UnitBase = UnitData.get_packed_scene(selected_unit_type).instantiate()
 		if not can_buy_unit(unit):
 			return
-		if grid_manager.is_cell_occupied(get_mouse_snapped_position()):
+		var mouse_snapped_pos : Vector2 = get_mouse_snapped_position()
+		if grid_manager.is_cell_occupied(mouse_snapped_pos) or not has_tile_at(mouse_snapped_pos):
 			return
-		var spawn_position = get_mouse_snapped_position()
-		unit.global_position = spawn_position
+		
+		unit.global_position = mouse_snapped_pos
 		grid_manager.add_unit(unit)
 		get_parent().add_child(unit)
 		unit.team = team
 		unit.apply_team()
 		buy_unit(unit)
 		
-		NetworkManager.notify_spawn_unit.rpc(unit.id, selected_unit_type, spawn_position, unit.team)
+		NetworkManager.notify_spawn_unit.rpc(unit.id, selected_unit_type, mouse_snapped_pos, unit.team)
 		
 	if event.is_action_pressed("Unselect"):
-		print(get_mouse_snapped_position())
 		if grid_manager.is_cell_occupied(get_mouse_snapped_position()):
 			var unit : UnitBase = grid_manager.get_unit_at_position(get_mouse_snapped_position())
 			sell_unit(unit)
@@ -94,6 +96,10 @@ func _input(event: InputEvent) -> void:
 		if hud.sprite:
 			hud.sprite.queue_free()
 		selected_unit_type = UnitData.Unit_Type.NONE
+
+func has_tile_at(world_position: Vector2) -> bool:
+	var cell: Vector2i = tile_map.local_to_map(tile_map.to_local(world_position))
+	return tile_map.get_cell_source_id(cell) != -1
 
 func get_mouse_snapped_position() -> Vector2:
 	var mouse_position: Vector2 = camera.get_global_mouse_position()
