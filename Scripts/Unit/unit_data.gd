@@ -17,3 +17,7 @@ func get_packed_scene(unit_type : Unit_Type) -> PackedScene :
 
 func get_unit(id: int) -> UnitBase :
 	return active_units.get(id)
+
+func enable_units() -> void :
+	for unit in active_units.values() :
+		unit.enabled = true

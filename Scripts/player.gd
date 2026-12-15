@@ -3,7 +3,8 @@ extends CharacterBody2D
 class_name Player
 
 signal gold_changed(gold : int)
-
+signal ready_changed(is_ready : bool)
+signal game_started()
 
 @export var max_zoom: Vector2 = Vector2(7.0, 7.0)
 @export var min_zoom: Vector2 = Vector2(1.0, 1.0)
@@ -13,6 +14,9 @@ signal gold_changed(gold : int)
 @export var movement_speed : float = 400
 @export var acceleration_speed : float = 0.4
 @export var stop_speed : float = 0.3
+
+@export var is_ready : bool = false
+@export var enemy_is_ready : bool = false
 
 @onready var mouse_indicator : Sprite2D = $MouseIndicator
 @onready var camera : Camera2D = $Camera
@@ -30,6 +34,7 @@ var gold : int = 0
 func _ready() -> void:
 	team = GameSession.get_team(multiplayer.get_unique_id())
 	gold = GameSession.player_starting_gold
+	NetworkManager.player = self
 	
 func _physics_process(delta: float) -> void:
 	move_input = Input.get_vector("move_left", "move_right", "move_up", "move_down")
@@ -116,3 +121,13 @@ func sell_unit(unit : UnitBase) -> void:
 	
 func can_buy_unit(unit : UnitBase):
 	return gold >= unit.cost
+
+func toggle_ready_state() -> void:
+	is_ready = !is_ready
+	NetworkManager.notify_ready_state.rpc(is_ready)
+	ready_changed.emit(is_ready)
+	check_to_start_game()
+
+func check_to_start_game() -> void:
+	if is_ready and enemy_is_ready :
+		UnitData.enable_units()

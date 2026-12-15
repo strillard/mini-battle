@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://cugf2201t1fim" path="res://Assets/UI Elements/UI Elements/Icons/Icon_03.png" id="2_c3eba"]
 [ext_resource type="Resource" uid="uid://bv4rn8hrbuasp" path="res://Resources/warrior.tres" id="3_c3eba"]
 [ext_resource type="Resource" uid="uid://bndbv5mq550rr" path="res://Resources/archer.tres" id="5_g8s2e"]
+[ext_resource type="PackedScene" uid="uid://djg0eytehdor1" path="res://Scenes/ready_button.tscn" id="6_g8s2e"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_psnte"]
 font = ExtResource("1_s3jbq")
@@ -99,6 +100,15 @@ metadata/_custom_type_script = "uid://d1den0wcxa6j0"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=367776019]
 libraries/ = SubResource("AnimationLibrary_g8s2e")
+
+[node name="ReadyButton" parent="AnimationPlayer" unique_id=915841001 instance=ExtResource("6_g8s2e")]
+anchors_preset = -1
+anchor_left = 0.48800004
+anchor_right = 0.48800004
+offset_left = -23.176025
+offset_top = 23.0
+offset_right = 25.823975
+offset_bottom = 63.0
 
 [connection signal="pressed" from="HBoxContainer/UnitButton2" to="HBoxContainer/UnitButton2" method="_on_pressed"]
 [connection signal="pressed" from="HBoxContainer/UnitButton" to="HBoxContainer/UnitButton" method="_on_pressed"]

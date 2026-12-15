@@ -15,7 +15,7 @@ enum State {IDLE, ATTACKING, RUNNING}
 @export var spawn_frames : SpriteFrames
 @export var data : TeamData 
 @export var team : Team.Id = Team.Id.BLUE
-@export var enabled = true
+@export var enabled = false
 @export var is_locally_controlled = true
 
 @onready var sprite : AnimatedSprite2D = $AnimatedSprite2D

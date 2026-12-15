@@ -1,6 +1,7 @@
 extends Node
 
 var grid_manager : GridManager # mis à jour directement par le GridManager
+var player : Player
 
 @rpc("any_peer", "call_remote", "reliable")
 func notify_spawn_unit(
@@ -61,3 +62,9 @@ func update_position(unit_id : int, new_position : Vector2, is_flipped : bool) -
 	if (unit && !unit.is_locally_controlled) :
 		unit.global_position = new_position
 		unit.sprite.flip_h = is_flipped
+
+@rpc("any_peer", "call_remote", "reliable")
+func notify_ready_state(is_ready : bool) -> void :
+	if player :
+		player.enemy_is_ready = is_ready
+		player.check_to_start_game()
