@@ -17,15 +17,30 @@ Contient tous les éléments affichés à l'écran
 Contient le code associé au Scènes
 * Network: Tout ce qui est utilisé pour la communication entre les joueurs, que ce soit la connexion ou l'échange de données via RPC
 
-## Utilisation
+## Utilisation (Release)
 
-### Prérequis
+### Serveur 
 
-Godot 4.7.2
+```
+./MiniBattle.x86_64 --headless -- --server
+```
 
-### Lancement
+### Clients
 
-Lancement du Signaling server :
-`<chemin de l'éxecutable godot> --headless --path "<chemin du projet>" res://Scenes/signaling_server.tscn`
-Lancement d'une instance du jeu :
-`<chemin de l'éxecutable godot> --path "<chemin du projet>" res://Scenes/lobby.tscn`
+```
+./MiniBattle.x86_64
+```
+
+## Utilisation (Source)
+
+### Serveur 
+
+```
+<chemin de l'éxecutable godot> --headless --path "<chemin du projet>" res://Scenes/signaling_server.tscn
+```
+
+### Clients
+
+```
+<chemin de l'éxecutable godot> --path "<chemin du projet>" res://Scenes/lobby.tscn
+```
