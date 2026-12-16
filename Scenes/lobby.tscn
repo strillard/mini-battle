@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cdi8ybpdwccm1" path="res://Scripts/Network/lobby.gd" id="1_nvaej"]
 
-[node name="Node2D" type="Node2D" unique_id=910150980]
+[node name="Lobby" type="Node2D" unique_id=910150980]
 script = ExtResource("1_nvaej")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=864762468]

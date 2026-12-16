@@ -109,10 +109,11 @@ libraries/ = SubResource("AnimationLibrary_g8s2e")
 anchors_preset = -1
 anchor_left = 0.48800004
 anchor_right = 0.48800004
-offset_left = -23.176025
-offset_top = 23.0
-offset_right = 25.823975
-offset_bottom = 63.0
+offset_left = -109.96008
+offset_top = 29.0
+offset_right = 111.03992
+offset_bottom = 107.0
+theme_override_font_sizes/font_size = 43
 
 [connection signal="pressed" from="HBoxContainer/UnitButton2" to="HBoxContainer/UnitButton2" method="_on_pressed"]
 [connection signal="pressed" from="HBoxContainer/UnitButton" to="HBoxContainer/UnitButton" method="_on_pressed"]
