@@ -1,6 +1,8 @@
 [gd_resource type="Resource" script_class="TeamData" format=3 uid="uid://bv4rn8hrbuasp"]
 
 [ext_resource type="Script" uid="uid://dlhvfw1va45yt" path="res://Scripts/team_data.gd" id="1_kakq7"]
+[ext_resource type="Texture2D" uid="uid://deox4pdyxb7cb" path="res://Assets/UI Elements/UI Elements/Human Avatars/Avatars_01.png" id="1_l6aq8"]
+[ext_resource type="Texture2D" uid="uid://bcra24shah8cq" path="res://Assets/UI Elements/UI Elements/Human Avatars/Avatars_06.png" id="2_12uox"]
 [ext_resource type="Texture2D" uid="uid://b6siu6cppg3h6" path="res://Assets/Units/Red Units/Warrior/Warrior_Attack1.png" id="2_nogkt"]
 [ext_resource type="Texture2D" uid="uid://choajxg4ucbk8" path="res://Assets/Units/Red Units/Warrior/Warrior_Idle.png" id="3_202jb"]
 [ext_resource type="Texture2D" uid="uid://dxef7snaxovnw" path="res://Assets/Units/Blue Units/Warrior/Warrior_Idle.png" id="3_nogkt"]
@@ -303,5 +305,9 @@ script = ExtResource("1_kakq7")
 skins = Dictionary[int, SpriteFrames]({
 0: SubResource("SpriteFrames_202jb"),
 1: SubResource("SpriteFrames_nogkt")
+})
+icons = Dictionary[int, Texture2D]({
+0: ExtResource("1_l6aq8"),
+1: ExtResource("2_12uox")
 })
 metadata/_custom_type_script = "uid://dlhvfw1va45yt"

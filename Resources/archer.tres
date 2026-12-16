@@ -1,7 +1,9 @@
 [gd_resource type="Resource" script_class="TeamData" format=3 uid="uid://bndbv5mq550rr"]
 
+[ext_resource type="Texture2D" uid="uid://csnix7fis8vxg" path="res://Assets/UI Elements/UI Elements/Human Avatars/Avatars_03.png" id="1_1rvae"]
 [ext_resource type="Script" uid="uid://dlhvfw1va45yt" path="res://Scripts/team_data.gd" id="1_o3usj"]
 [ext_resource type="Texture2D" uid="uid://dblmt5kbvspmp" path="res://Assets/Units/Red Units/Archer/Archer_Shoot.png" id="2_dyxb0"]
+[ext_resource type="Texture2D" uid="uid://es0sa1kxe2r2" path="res://Assets/UI Elements/UI Elements/Human Avatars/Avatars_08.png" id="2_qfh7h"]
 [ext_resource type="Texture2D" uid="uid://d4gco06xlds12" path="res://Assets/Units/Red Units/Archer/Archer_Idle.png" id="3_ghydq"]
 [ext_resource type="Texture2D" uid="uid://r7olviw7ki6l" path="res://Assets/Units/Red Units/Archer/Archer_Run.png" id="4_vkrdo"]
 [ext_resource type="Texture2D" uid="uid://bqu65m1qqvcfl" path="res://Assets/Units/Blue Units/Archer/Archer_Shoot.png" id="5_o3usj"]
@@ -303,5 +305,9 @@ script = ExtResource("1_o3usj")
 skins = Dictionary[int, SpriteFrames]({
 0: SubResource("SpriteFrames_vba3r"),
 1: SubResource("SpriteFrames_okyky")
+})
+icons = Dictionary[int, Texture2D]({
+0: ExtResource("1_1rvae"),
+1: ExtResource("2_qfh7h")
 })
 metadata/_custom_type_script = "uid://dlhvfw1va45yt"

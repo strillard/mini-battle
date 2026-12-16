@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c21mc56h128r5"]
 
-[ext_resource type="Script" uid="uid://d1den0wcxa6j0" path="res://Scripts/HUD/unit_button.gd" id="1_x8wpb"]
+[ext_resource type="Texture2D" uid="uid://deox4pdyxb7cb" path="res://Assets/UI Elements/UI Elements/Human Avatars/Avatars_01.png" id="1_vcyba"]
+[ext_resource type="Script" uid="uid://d1den0wcxa6j0" path="res://Scripts/unit_button.gd" id="1_x8wpb"]
 
 [node name="UnitButton" type="Button" unique_id=311654675 groups=["UnitButton"]]
 anchors_preset = 15
@@ -8,6 +9,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+icon = ExtResource("1_vcyba")
+icon_alignment = 1
+expand_icon = true
 script = ExtResource("1_x8wpb")
 
 [connection signal="pressed" from="." to="." method="_on_pressed"]
